@@ -3,10 +3,7 @@ const { Pool } = require('pg');
 const cors = require('cors');
 const crypto = require('crypto');
 const path = require('path');
-const net = require('net');
 
-// ✅ FORZAR IPv4: arregla el ENETUNREACH de Render (que intenta IPv6 y no puede)
-net.setDefaultFamily(4);
 
 const app = express();
 app.use(cors());
