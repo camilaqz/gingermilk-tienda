@@ -9,7 +9,7 @@ app.use(cors());
 app.use(express.json());
 
 // ✅ PEGA AQUÍ TU CONNECTION STRING DE SUPABASE
-const DATABASE_URL = 'postgresql://postgres:KpCr1319pf2026@db.upkfixfnuvrcoobhkubu.supabase.co:5432/postgres';
+const DATABASE_URL = process.env.DATABASE_URL || 'postgresql://postgres:KpCr1319pf2026@db.upkfixfnuvrcoobhkubu.supabase.co:5432/postgres';
 
 const pool = new Pool({
     connectionString: DATABASE_URL,
