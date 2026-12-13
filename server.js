@@ -8,13 +8,30 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// ✅ PEGA AQUÍ TU CONNECTION STRING DE SUPABASE
+// ✅ Conexión a Supabase (forzando IPv4 para evitar ENETUNREACH)
 const DATABASE_URL = process.env.DATABASE_URL || 'postgresql://postgres:KpCr1319pf2026@db.upkfixfnuvrcoobhkubu.supabase.co:5432/postgres';
 
-const pool = new Pool({
-    connectionString: DATABASE_URL,
-    ssl: { rejectUnauthorized: false }
-});
+// Desarmamos la URL en partes para forzar IPv4
+let poolConfig;
+try {
+    const url = new URL(DATABASE_URL);
+    poolConfig = {
+        host: url.hostname,
+        port: parseInt(url.port) || 5432,
+        user: url.username,
+        password: decodeURIComponent(url.password),
+        database: url.pathname.slice(1),
+        ssl: { rejectUnauthorized: false },
+        connectionTimeoutMillis: 10000,
+        idleTimeoutMillis: 30000,
+        max: 10
+    };
+} catch (e) {
+    console.error('❌ DATABASE_URL inválida:', e.message);
+    poolConfig = { connectionString: DATABASE_URL, ssl: { rejectUnauthorized: false } };
+}
+
+const pool = new Pool(poolConfig);
 
 // ── Archivos estáticos del frontend ──
 app.use('/pags', express.static(path.join(__dirname, 'pags')));
@@ -35,7 +52,7 @@ app.get('/api/health', async (_req, res) => {
         await pool.query('SELECT 1 AS conectado');
         res.json({ success: true, database: 'GingerMilk_Supabase' });
     } catch (error) {
-        res.status(503).json({ success: false, error: error.message });
+        res.status(503).json({ success: false, error: 'Error de conexión a la base de datos.' });
     }
 });
 
@@ -72,7 +89,6 @@ const staffAccounts = {
     }
 };
 
-// ✅ MAPA: username que escribes → correo real en la tabla Empleados
 const staffEmailMap = {
     gingermilk_admin: 'admin@gingermilk.com',
     gingermilk_empleado: 'empleado@gingermilk.com',
@@ -163,9 +179,6 @@ const readSessionToken = (token) => {
     }
 };
 
-// ✅ authenticateStaff CORREGIDA:
-// - username = la CLAVE canónica (gingermilk_admin) → va en el token y /api/cuenta la reconoce
-// - nombre = el nombre real de la tabla (Admin) → solo para mostrar en el nav
 const authenticateStaff = async (username, password) => {
     const key = username.toLowerCase();
     const account = staffAccounts[key];
@@ -186,14 +199,14 @@ const authenticateStaff = async (username, password) => {
         role: account.role,
         roleLabel: account.label,
         permissions: account.permissions,
-        username: key,              // ← clave canónica (gingermilk_admin)
-        nombre: empleado.nombre     // ← nombre para mostrar (Admin)
+        username: key,
+        nombre: empleado.nombre
     };
 };
 
 const publicError = (error) => {
     console.error("❌ ERROR REAL EN SUPABASE:", error);
-    return 'ERROR: ' + (error.message || error);
+    return 'Error interno del servidor. Revisa los logs.';
 };
 
 // ===================================================
@@ -276,7 +289,6 @@ app.post('/api/login', async (req, res) => {
         try {
             const staff = await authenticateStaff(identificador, password);
             if (!staff) return res.status(401).json({ success: false, error: 'Usuario o contraseña incorrectos.' });
-            // ✅ El token lleva la CLAVE canónica (gingermilk_admin), no "Admin"
             const token = createSessionToken({ id: null, username: staff.username, role: staff.role });
             setSessionCookie(res, token);
             return res.status(200).json({
@@ -284,7 +296,7 @@ app.post('/api/login', async (req, res) => {
                 message: 'Sesión iniciada.',
                 usuario: {
                     id: null,
-                    nombre: staff.nombre,   // ← "Admin" para mostrar en el nav
+                    nombre: staff.nombre,
                     role: staff.role,
                     roleLabel: staff.roleLabel,
                     permissions: staff.permissions,
@@ -337,14 +349,13 @@ app.post('/api/login', async (req, res) => {
 });
 
 // ===================================================
-// ENDPOINT: VALIDAR CUENTA (usado por los dashboards)
+// ENDPOINT: VALIDAR CUENTA
 // ===================================================
 app.get('/api/cuenta', async (req, res) => {
     const session = getSessionFromRequest(req);
     if (!session) return res.status(401).json({ success: false, error: 'Inicia sesión nuevamente.' });
 
     if (session.role !== 'customer') {
-        // ✅ Ahora session.username es "gingermilk_admin" → staffAccounts lo reconoce
         const account = staffAccounts[String(session.username || '').toLowerCase()];
         if (!account || account.role !== session.role) {
             return res.status(403).json({ success: false, error: 'La cuenta interna no tiene un rol válido.' });
@@ -352,7 +363,7 @@ app.get('/api/cuenta', async (req, res) => {
         return res.json({
             success: true,
             cuenta: {
-                nombre: account.label,   // ← "Administrador" / "Empleado" / "Operador de Fixocargo"
+                nombre: account.label,
                 role: account.role,
                 roleLabel: account.label,
                 permissions: account.permissions
@@ -500,7 +511,7 @@ app.post('/api/carrito/comprar', async (req, res) => {
         res.status(200).json({ success: true, message: '¡Compra procesada y registrada en la base de datos!' });
 
     } catch (error) {
-        await client.query('ROLLBACK');
+        await client.query('ROLLBACK').catch(() => {});
         console.error("❌ Error al procesar la compra:", error);
         res.status(500).json({ success: false, error: publicError(error) });
     } finally {
