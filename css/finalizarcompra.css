@@ -1,0 +1,375 @@
+:root {
+    --bg-left: #f4f1eb;         /* Crema claro lado izquierdo */
+    --bg-right: #eeebe3;        /* Crema un poco más oscuro lado derecho */
+    --input-bg: #ffffff;
+    --border-color: #d9d9d9;
+    --text-color: #1a1a1a;
+    --text-muted: #666666;
+    --accent-color: #4A3828;    /* Cambiado a azul marino corporativo */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #F7F1E8;
+    color: var(--text-color);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* --- SECCIÓN PRINCIPAL (SPLIT SCREEN) --- */
+.checkout-seccion {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+}
+
+@media (min-width: 900px) {
+    .checkout-seccion {
+        grid-template-columns: 1.2fr 1fr;
+    }
+}
+
+/* --- LADO IZQUIERDO: FORMULARIO --- */
+.checkout-form-lado {
+    padding: 2.5rem 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+    background-color: #F7F1E8;
+}
+
+.checkout-bloque {
+    margin-bottom: 2rem;
+}
+
+/* Títulos principales en azul marino */
+.checkout-bloque h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.checkout-bloque-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1rem;
+    background-color: #F7F1E8;
+}
+
+.checkout-bloque-header h2 {
+    margin-bottom: 0;
+}
+
+/* Enlaces (Iniciar sesión) en azul marino */
+.checkout-link {
+    font-size: 13px;
+    color: var(--accent-color);
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.checkout-link:hover {
+    color: #00004d; /* Azul un poco más oscuro al pasar el mouse */
+}
+
+/* Campos de entrada e Inputs */
+.checkout-campo {
+    margin-bottom: 0.8rem;
+    position: relative;
+    width: 100%;
+}
+
+.checkout-campo-fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+}
+
+.checkout-campo input, 
+.checkout-campo select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--input-bg);
+    font-size: 14px;
+    color: var(--text-color);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Foco de inputs con anillo azul marino */
+.checkout-campo input:focus, 
+.checkout-campo select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 1px var(--accent-color);
+}
+
+/* Iconos dentro de los inputs */
+.checkout-campo-icono {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: #999;
+    pointer-events: none;
+}
+
+/* Checkboxes */
+.checkout-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0.8rem 0;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.checkout-check input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent-color);
+}
+
+/* Caja de Texto Informativo (Envío seguro / Mensajes) */
+.checkout-envio-msg {
+    background-color: rgba(0, 0, 128, 0.03); /* Ligero tinte azul marino */
+    border: 1px solid var(--border-color);
+    padding: 14px;
+    border-radius: 5px;
+    color: var(--text-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.checkout-seguro {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+}
+
+/* Tarjeta de crédito contenedor interno */
+.checkout-pago-card {
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--input-bg);
+    padding: 15px;
+    margin-top: 0.5rem;
+}
+
+.checkout-pago-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #f0f0f0;
+    font-weight: 500;
+}
+
+.checkout-pago-logos {
+    display: flex;
+    gap: 6px;
+}
+
+.pago-logo {
+    font-size: 10px;
+    font-weight: bold;
+    background: #e0e0e0;
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: #333;
+}
+
+/* Botón pagar ahora (Sólido azul marino) */
+.checkout-btn-pagar {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+.checkout-btn-pagar:hover {
+    background-color: #000066; /* Un tono más oscuro al hacer hover */
+}
+
+/* --- LADO DERECHO: RESUMEN --- */
+.checkout-resumen-lado {
+    background-color: #F7F1E8;
+    padding: 2.5rem 2rem;
+    border-top: 1px solid var(--border-color);
+}
+
+@media (min-width: 900px) {
+    .checkout-resumen-lado {
+        border-top: none;
+        border-left: 1px solid rgba(0, 0, 0, 0.05);
+    }
+}
+
+.checkout-resumen-lado .checkout-resumen-divisor {
+    border-top: 1px solid var(--border-color);
+    margin: 1.5rem 0;
+}
+
+/* Estilos de Items del Carrito Dinámico */
+.cart-item-dinamico {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.cart-item-izquierda {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cart-item-img-wrapper {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+/* El indicador de cantidad ahora también es azul marino */
+.cart-item-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--accent-color);
+    color: #fff;
+    font-size: 11px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cart-item-detalles strong {
+    font-size: 14px;
+    display: block;
+}
+
+.cart-item-detalles span {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Descuentos */
+.checkout-descuento {
+    display: flex;
+    gap: 10px;
+}
+
+.checkout-descuento input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: #fff;
+}
+
+.checkout-descuento input:focus {
+    border-color: var(--accent-color);
+    outline: none;
+}
+
+/* Botón de Aplicar cupón estilizado */
+.checkout-descuento button {
+    background: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    padding: 0 18px;
+    border-radius: 5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.checkout-descuento button:hover {
+    background: #000066;
+}
+
+/* Totales */
+.checkout-total-fila {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.7rem;
+    font-size: 14px;
+}
+
+.checkout-envio-calc {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.checkout-total-grande {
+    font-size: 18px;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--accent-color); /* El texto de Total ahora resalta en azul marino */
+}
+
+.checkout-total-grande strong {
+    font-size: 22px;
+}
+
+@media (max-width: 600px) {
+    .checkout-form-lado,
+    .checkout-resumen-lado {
+        padding: 1.5rem 1rem;
+    }
+
+    .checkout-campo-fila {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .checkout-bloque-header,
+    .checkout-pago-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .cart-item-izquierda {
+        min-width: 0;
+        gap: 10px;
+    }
+
+    .cart-item-detalles {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}

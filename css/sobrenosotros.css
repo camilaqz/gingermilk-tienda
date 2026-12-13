@@ -1,0 +1,412 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.hero-video-container {
+  padding: 0 20px; /* Margen lateral como en la foto */
+  margin-top: 20px;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 80vh; /* Ajusta la altura a tu gusto */
+  border-radius: 25px; /* Los bordes redondeados característicos */
+  overflow: hidden; /* Crucial para que el video respete el redondeo */
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Hace que el video llene el espacio sin deformarse */
+}
+
+/* Capa oscura y contenedor de texto */
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2); /* Oscurece un poco el video para que el texto resalte */
+  display: flex;
+  align-items: flex-end; /* Alinea el texto a la parte inferior */
+  padding: 60px; /* Espaciado desde el borde inferior y lateral */
+}
+
+.hero-text-content {
+  color: #ffffff;
+  max-width: 500px;
+}
+
+.shop-now-btn {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.3s;
+}
+
+.shop-now-btn:hover {
+  opacity: 0.8;
+}
+
+.arrow {
+  margin-left: 8px;
+  font-size: 1.2rem;
+}
+
+/* Contenedor principal */
+.contenedor-tabs {
+  max-width: 1300px; /* Subido de 1100px a 1300px para igualar el ancho del video */
+  margin: 80px auto 40px auto; /* Más separación con el video de arriba */
+  padding: 0 40px; /* Más aire a los costados */
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Barra de botones */
+/* La barra que sostiene los botones */
+.tabs-botones {
+  display: flex;
+  gap: 60px; /* Aumentado a 60px para que los títulos respiren mejor */
+  margin-bottom: 60px; /* Más espacio antes de llegar al contenido */
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 15px;
+}
+
+/* Los botones individuales */
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 10px 5px; 
+  font-size: 18px; /* Subido de 16px a 18px para mayor legibilidad */
+  font-weight: 600;
+  color: #888;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+  color: #4A3828; 
+}
+
+.tab-btn.activo {
+  color: #4A3828;
+  border-bottom: 4px solid #4A3828; /* Línea un poco más gruesa para que resalte en pantallas grandes */
+  margin-bottom: -17px; /* Ajustado para alinearse perfectamente con el nuevo padding-bottom */
+}
+
+/* Estructura del contenido (Oculto por defecto) */
+.tab-contenido {
+  display: none;
+  gap: 80px; /* Aumentado de 40px a 80px para separar la foto del texto de forma elegante */
+  align-items: center;
+}
+
+/* Muestra solo la pestaña activa */
+.tab-contenido.activo {
+  display: flex;
+}
+
+/* Contenedor de la Imagen */
+.tab-imagen {
+  flex: 1.1; /* Le damos un toque extra de ancho a la imagen para que luzca imponente */
+  height: 580px; /* Subido de 450px a 580px (Tamaño gran formato) */
+  border-radius: 20px; /* Bordes un poco más suaves acordes al nuevo tamaño */
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08); /* Sombra más profunda y fina */
+}
+
+.foto-tab {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+}
+
+/* Bloque de Texto */
+.tab-texto {
+  flex: 0.9;
+}
+
+.tab-numero {
+  font-size: 48px; /* Subido de 36px a 48px */
+  font-weight: bold;
+  color: #4A3828;
+  opacity: 0.5;
+}
+
+.tab-tag {
+  font-size: 15px; /* Ajustado */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #777;
+  margin-bottom: 5px;
+}
+
+.tab-titulo {
+  font-size: 44px; /* Subido de 32px a 44px para que tenga jerarquía de sección principal */
+  color: #222;
+  margin: 0 0 15px 0;
+  line-height: 1.2;
+}
+
+.tab-linea {
+  width: 80px; /* Un poco más larga para equilibrar el título grande */
+  height: 4px; /* Un pelín más gruesa */
+  background-color: #4A3828;
+  margin-bottom: 25px;
+}
+
+.tab-cuerpo {
+  font-size: 18px; /* Subido de 16px a 18px para que la lectura sea súper cómoda */
+  line-height: 1.8;
+  color: #444;
+}
+
+/*Reseñas*/
+.seccion-reseñas {
+  background-color: #fcfaf7; /* Tono crema suave de fondo similar a tu imagen */
+  padding: 80px 0;
+}
+
+.reseñas-contenedor {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 40px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Encabezado */
+.reseñas-encabezado {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.reseñas-tag {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #777;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.reseñas-titulo {
+  font-size: 44px;
+  color: #222;
+  margin: 0 0 15px 0;
+  font-weight: 700;
+}
+
+.reseñas-linea {
+  width: 80px;
+  height: 4px;
+  background-color: #4A3828; /* Tu azul */
+  margin: 0 auto;
+}
+
+/* Carrusel Estructura */
+.reseñas-carrusel-wrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: 20px;
+}
+
+.reseñas-pantalla {
+  overflow: hidden;
+  width: 100%;
+}
+
+.reseñas-track {
+  display: flex;
+  gap: 25px; /* Separación justa entre tarjetas */
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+/* NUEVA TARJETA ESTILO FOTO (Proporciones exactas de la imagen) */
+.reseña-tarjeta-foto {
+  position: relative;
+  height: 340px; /* Altura ideal tipo bloque de Instagram */
+  flex: 0 0 calc(25% - 19px); /* Muestra 4 tarjetas en pantallas grandes como tu ejemplo */
+  background-size: cover;
+  background-position: center;
+  border-radius: 24px; /* Bordes notablemente redondeados */
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.reseña-tarjeta-foto:hover {
+  transform: scale(1.02); /* Sutil efecto de acercamiento */
+}
+
+/* Capa oscura interna abajo para legibilidad del texto blanco */
+.reseña-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px 20px 20px 20px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 60%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+}
+
+/* Textos dentro de la foto */
+.reseña-nombre-foto {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.reseña-titulo-foto {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Corta con puntos suspensivos si es muy largo */
+}
+
+.reseña-estrellas-foto {
+  color: #ffffff; /* Estrellas blancas idénticas a tu referencia */
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+/* Botones Flechas */
+.carrusel-btn {
+  background-color: #ffffff;
+  color: #4A3828;
+  border: 2px solid #4A3828;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.carrusel-btn:hover {
+  background-color: #4A3828;
+  color: #ffffff;
+}
+
+/* Indicadores inferiores */
+.carrusel-indicadores {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 35px;
+}
+
+.punto {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #ddd;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.punto.activo {
+  background-color: #4A3828;
+  width: 22px;
+  border-radius: 5px;
+}
+
+/* Responsivo */
+@media (max-width: 1100px) {
+  .reseña-tarjeta-foto { flex: 0 0 calc(33.333% - 17px); } /* 3 tarjetas en pantallas medianas */
+}
+
+@media (max-width: 768px) {
+  .reseña-tarjeta-foto { flex: 0 0 calc(50% - 13px); } /* 2 tarjetas en móviles horizontales */
+  .carrusel-btn { display: none; }
+  .reseñas-titulo { font-size: 34px; }
+}
+
+@media (max-width: 480px) {
+  .reseña-tarjeta-foto { flex: 0 0 100%; } /* 1 tarjeta en móviles verticales */
+}
+
+@media (max-width: 768px) {
+  .contenedor-tabs {
+    margin: 40px auto 28px;
+    padding: 0 16px;
+  }
+
+  .tabs-botones {
+    gap: 16px;
+    margin-bottom: 28px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+  }
+
+  .tabs-botones .tab-btn {
+    flex: 0 0 auto;
+    font-size: 15px;
+  }
+
+  .tab-contenido.activo {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .tab-imagen {
+    width: 100%;
+    height: clamp(240px, 65vw, 420px);
+  }
+
+  .tab-numero { font-size: 36px; }
+  .tab-titulo { font-size: clamp(28px, 8vw, 38px); }
+  .tab-cuerpo { font-size: 16px; }
+
+  .reseñas-contenedor {
+    padding: 0 16px;
+  }
+}
+
+
+/* Ajuste para móviles */
+@media (max-width: 768px) {
+  .founder-card {
+    padding: 40px 20px;
+  }
+  .founder-body p {
+    font-size: 1rem;
+  }
+}
+
+/* Responsivo para celulares */
+@media (max-width: 768px) {
+  .hero-text-content h1 {
+    font-size: 2rem;
+  }
+  .video-wrapper {
+    height: 60vh;
+  }
+  .video-overlay {
+    padding: 30px;
+  }
+}

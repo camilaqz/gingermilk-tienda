@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Inicia sesión en Ginger Milk Natural Care para continuar con tu cuenta.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:title" content="Iniciar sesión | Ginger Milk">
+    <meta property="og:description" content="Accede a tu cuenta de Ginger Milk Natural Care.">
+    <meta property="og:image" content="/img/LogoMarron.png">
+    <meta property="og:url" content="/pags/iniciarsesion.html">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Iniciar sesión | Ginger Milk</title>
+    <link rel="stylesheet" href="../dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-screen">
+        <main class="auth-card">
+            <section class="auth-banner">
+                <div>
+                    <h1>GingerMilk</h1>
+                    <span class="sub">NATURAL CARE</span>
+                </div>
+                <div>
+                    <h3>Cuidado natural para tu cabello</h3>
+                    <p>Inicia sesión para continuar con tu experiencia Ginger Milk.</p>
+                </div>
+            </section>
+
+            <section class="auth-form-area">
+                <h2>Iniciar sesión</h2>
+                <form id="form-login" class="modal-form" autocomplete="on">
+                    <label for="correo">Correo electrónico o usuario</label>
+                    <input type="text" id="correo" name="usuario" placeholder="Tu correo o usuario" autocomplete="username" required>
+
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" placeholder="Tu contraseña" autocomplete="current-password" required>
+
+                    <button type="submit" class="btn-pill full-width">
+                        <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Iniciar sesión
+                    </button>
+                    <p class="info-note auth-message" id="authMessage" role="status" aria-live="polite" hidden></p>
+                </form>
+
+                <p class="auth-switch-link">¿No tienes cuenta? <a href="registro.html">Regístrate</a></p>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/login-script.js"></script>
+</body>
+</html>

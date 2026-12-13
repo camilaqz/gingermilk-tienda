@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nuestra Historia de Ginger Milk Natural Care: descubre productos naturales para el cuidado y bienestar del cabello.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Nuestra Historia - Ginger Milk">
+  <meta property="og:description" content="Nuestra Historia de Ginger Milk Natural Care: descubre productos naturales para el cuidado y bienestar del cabello.">
+  <meta property="og:image" content="/img/LogoMarron.png">
+  <meta property="og:url" content="/pags/nuestrahistoria.html">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Nuestra Historia - Ginger Milk</title>
+  <link rel="icon" type="image/png" href="../img/logo2.png">
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/sobrenosotros.css">
+  <link rel="stylesheet" href="../css/kits.css">
+  <link rel="stylesheet" href="../css/carrito.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <a class="nav-center" href="index.html" aria-label="Volver al inicio">
+      <img src="../img/LogoMarron.png" alt="Logo" class="logo-img">
+    </a>
+    <div class="nav-right">
+      <button class="icon-btn" id="searchBtn" aria-label="Buscar">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="22" y2="22" />
+        </svg>
+      </button>
+      <button class="icon-btn" id="userbtn" aria-label="Mi cuenta">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+        </svg>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Carrito">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 01-8 0" />
+        </svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── CARRITO DRAWER ── -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <div class="cart-panel">
+      <div class="cart-header">
+        <span class="cart-titulo">CARRITO (<span id="cartCount">0</span> ITEMS)</span>
+        <button class="cart-close" id="cartClose">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="cart-vacio">Tu carrito está vacío.</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-wrap">
+          <span>Total</span>
+          <span id="cartTotal">RD$0</span>
+        </div>
+        <a href="../pags/desc-carrito.html" class="cart-btn-ir">Ver Carrito</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SEARCH OVERLAY ── -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-panel">
+      <div class="search-header">
+        <span class="search-label">BÚSQUEDA</span>
+        <button class="search-close" id="searchClose">✕</button>
+      </div>
+      <div class="search-input-wrap">
+        <input class="search-input" id="searchInput" type="text" placeholder="¿Qué estás buscando?">
+        <svg viewBox="0 0 24 24" class="search-icon-input">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="22" y2="22" />
+        </svg>
+      </div>
+      <div class="search-most">
+        <p class="search-most-title">"Creemos que las pequeñas cosas cuentan y que el cuidado es la base del amor y el
+          bienestar."</p>
+      </div>
+    </div>
+    <div class="search-backdrop" id="searchBackdrop"></div>
+  </div>
+
+  <!-- ── MENU DRAWER ── -->
+  <div class="menu-drawer" id="menuDrawer">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <button class="drawer-close" id="drawerClose">✕</button>
+      </div>
+      <a class="drawer-nav-item" href="index.html">Inicio</a>
+      <div class="drawer-item-wrap">
+        <button class="drawer-nav-item drawer-toggle" data-target="submenu-productos">
+          Productos
+          <svg class="drawer-chevron" viewBox="0 0 10 10">
+            <polyline points="3,2 7,5 3,8" />
+          </svg>
+        </button>
+        <div class="drawer-submenu" id="submenu-productos">
+          <a class="drawer-sub-item" href="../pags/productos.html">Todos los productos</a>
+          <a class="drawer-sub-item" href="../pags/kits.html">Kits</a>
+          <a class="drawer-sub-item" href="../pags/shampoo.html">Shampoo</a>
+          <a class="drawer-sub-item" href="../pags/mascarilla.html">Mascarilla Hidratante</a>
+          <a class="drawer-sub-item" href="../pags/boosters.html">Boosters</a>
+          <a class="drawer-sub-item" href="../pags/ampollas.html">Ampollas</a>
+          <a class="drawer-sub-item" href="../pags/selladores.html">Selladores</a>
+        </div>
+      </div>
+      <div class="drawer-item-wrap">
+        <button class="drawer-nav-item drawer-toggle" data-target="submenu-metas">
+          Metas Capilares
+          <svg class="drawer-chevron" viewBox="0 0 10 10">
+            <polyline points="3,2 7,5 3,8" />
+          </svg>
+        </button>
+        <div class="drawer-submenu" id="submenu-metas">
+          <a class="drawer-sub-item" href="../pags/crecimiento.html">Crecimiento</a>
+          <a class="drawer-sub-item" href="../pags/fortalecimiento.html">Fortalecimiento del Pelo</a>
+          <a class="drawer-sub-item" href="../pags/fuerafrizz.html">Fuera Frizz</a>
+          <a class="drawer-sub-item" href="../pags/hidratacion.html">Hidratación Profunda</a>
+          <a class="drawer-sub-item" href="../pags/brillo.html">Brillo y Suavidad</a>
+          <a class="drawer-sub-item" href="../pags/controlgrasa.html">Control Grasa</a>
+          <a class="drawer-sub-item" href="../pags/cuerocabelludo.html">Salud del Cuero Cabelludo</a>
+        </div>
+      </div>
+      <a class="drawer-nav-item" href="../pags/nuestrahistoria.html">Nuestra Historia</a>
+    </div>
+  </div>
+
+  <!-- ── HERO VIDEO ── -->
+  <section class="hero-video-container">
+    <div class="video-wrapper">
+      <video autoplay muted loop playsinline class="hero-video">
+        <source src="../videos/sobrenosotros.mp4" type="video/mp4">
+      </video>
+      <div class="video-overlay">
+        <div class="hero-text-content">
+          <h1>Nuestra historia, nuestra raíz...</h1>
+          <a href="../pags/productos.html" class="shop-now-btn">Comprar Ahora <span class="arrow">›</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contenedor-tabs">
+    <div class="tabs-botones">
+      <button class="tab-btn activo" onclick="cambiarTab(event, 'tab-historia')">Nuestra Historia</button>
+      <button class="tab-btn" onclick="cambiarTab(event, 'tab-compromiso')">Nuestro Compromiso</button>
+      <button class="tab-btn" onclick="cambiarTab(event, 'tab-yrenes')">Yrenes Martínez</button>
+    </div>
+
+    <div class="tab-contenido activo" id="tab-historia">
+      <div class="tab-imagen">
+        <img src="../img/nuestrahistoria.jpg" alt="Historia de Ginger Milk" class="foto-tab" />
+      </div>
+      <div class="tab-texto">
+        <div class="tab-numero">01</div>
+        <p class="tab-tag">Nuestros orígenes</p>
+        <h3 class="tab-titulo">Nuestra Historia</h3>
+        <div class="tab-linea"></div>
+        <p class="tab-cuerpo">
+          Todo comenzó en una cocina, entre ollas y cucharas de madera. Yrenes, una apasionada dominicana con alma
+          emprendedora, atravesó una fuerte crisis emocional que le cobró el precio más inesperado: la caída de su
+          cabello. En lugar de rendirse, se inspiró en la sabiduría de las abuelas y en las propiedades del jengibre
+          para crear su primera fórmula. La probó en su propio cabello, vio los resultados y se atrevió a compartirla.
+          La voz se corrió, la demanda creció y en 2017, junto a un ingeniero químico, nació Ginger Milk.
+        </p>
+      </div>
+    </div>
+
+    <div class="tab-contenido" id="tab-compromiso">
+      <div class="tab-imagen">
+        <img src="../img/nuestrocompromiso.png" alt="Nuestro Compromiso" class="foto-tab" />
+      </div>
+      <div class="tab-texto">
+        <div class="tab-numero">02</div>
+        <p class="tab-tag">Valores y Naturaleza</p>
+        <h3 class="tab-titulo">Nuestro Compromiso</h3>
+        <div class="tab-linea"></div>
+        <p class="tab-cuerpo">
+          Creemos que las pequeñas cosas cuentan y que el cuidado es la base del amor y el bienestar. Cada producto que
+          elaboramos lleva consigo la intención de generar abundancia, no solo en tu cabello, sino en tu vida.
+          Trabajamos con conciencia, respetando los ingredientes naturales y las personas que confían en nosotros.
+          Nuestro compromiso es contigo, con tu salud y con nuestra tierra dominicana.
+        </p>
+      </div>
+    </div>
+
+    <div class="tab-contenido" id="tab-yrenes">
+      <div class="tab-imagen">
+        <img src="../img/yrenes.png" alt="Yrenes Martínez" class="foto-tab" />
+      </div>
+      <div class="tab-texto">
+        <div class="tab-numero">03</div>
+        <p class="tab-tag">La mente detrás de la marca</p>
+        <h3 class="tab-titulo">Yrenes Martínez</h3>
+        <div class="tab-linea"></div>
+        <p class="tab-cuerpo">
+          Fiel a sus raíces y a los genes de su guerrera madre, Yrenes construyó Ginger Milk desde cero con estudio,
+          trabajo y amor. Su visión siempre fue crear algo rentable y productivo en su país, algo que generara bienestar
+          más allá de su círculo inmediato. Hoy, junto a su familia y la gente de su región, sigue cultivando sus raíces
+          y cumpliendo su propósito: hacer que cada cabellera cuente su propia historia de transformación.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── BOTANICALS ── -->
+  <section class="botanicals">
+    <h2 class="botanicals-title">Algunos de nuestros ingredientes.</h2>
+    <div class="botanicals-grid">
+      <div class="botanical-card">
+        <img src="../img/ingrediente5.png" alt="Aceite de Romero" class="botanical-img">
+        <div class="botanical-overlay"></div>
+      </div>
+      <div class="botanical-card">
+        <img src="../img/ingrediente6.png" alt="Ortiga" class="botanical-img">
+        <div class="botanical-overlay"></div>
+      </div>
+      <div class="botanical-card">
+        <img src="../img/ingrediente7.png" alt="Aceite de Árbol de Té" class="botanical-img">
+        <div class="botanical-overlay"></div>
+      </div>
+      <div class="botanical-card">
+        <img src="../img/ingrediente8.png" alt="Aceite de Ricino" class="botanical-img">
+        <div class="botanical-overlay"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RESEÑA ── -->
+
+  <section class="seccion-reseñas" id="reseñas">
+    <div class="reseñas-contenedor">
+
+      <div class="reseñas-encabezado">
+        <p class="reseñas-tag">La voz de nuestra comunidad</p>
+        <h2 class="reseñas-titulo">Lo que dicen de Ginger Milk</h2>
+        <div class="reseñas-linea"></div>
+      </div>
+
+      <div class="reseñas-carrusel-wrapper">
+        <button class="carrusel-btn prev-btn" onclick="moverCarrusel(-1)">&#10094;</button>
+
+        <div class="reseñas-pantalla">
+          <div class="reseñas-track">
+
+            <div class="reseña-tarjeta-foto" style="background-image: url('../img/persona7.png');">
+              <div class="reseña-overlay">
+                <span class="reseña-nombre-foto">Francis</span>
+                <h4 class="reseña-titulo-foto">Un cambio real</h4>
+                <div class="reseña-estrellas-foto">★★★★★</div>
+              </div>
+            </div>
+
+            <div class="reseña-tarjeta-foto" style="background-image: url('../img/persona8.png');">
+              <div class="reseña-overlay">
+                <span class="reseña-nombre-foto">Kimeiry Est</span>
+                <h4 class="reseña-titulo-foto">Mis productos fav</h4>
+                <div class="reseña-estrellas-foto">★★★★★</div>
+              </div>
+            </div>
+
+            <div class="reseña-tarjeta-foto" style="background-image: url('../img/persona9.png');">
+              <div class="reseña-overlay">
+                <span class="reseña-nombre-foto">Noely Abreu</span>
+                <h4 class="reseña-titulo-foto">Rizos perfectos</h4>
+                <div class="reseña-estrellas-foto">★★★★★</div>
+              </div>
+            </div>
+
+            <div class="reseña-tarjeta-foto" style="background-image: url('../img/persona10.png');">
+              <div class="reseña-overlay">
+                <span class="reseña-nombre-foto">Michelle Lara</span>
+                <h4 class="reseña-titulo-foto">Me encanta la marca</h4>
+                <div class="reseña-estrellas-foto">★★★★★</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <button class="carrusel-btn next-btn" onclick="moverCarrusel(1)">&#10095;</button>
+      </div>
+
+      <div class="carrusel-indicadores" id="indicadores-contenedor"></div>
+
+    </div>
+  </section>
+
+
+  <!-- ── CLUB ── -->
+  <section class="club">
+    <h2 class="club-title">Únete a Ginger Milk.</h2>
+    <p class="club-desc">Lanzamientos privados, alertas de reposición anticipada y descuentos. ¡Evita la espera!</p>
+    <a href="iniciarsesion.html" class="club-btn">Únete al Ginger Milk</a>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-logo-wrap">
+        <img src="../img/LogoMarron.png" alt="Ginger Milk" class="footer-logo">
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Acceso rápido</h4>
+        <a href="../pags/index.html" class="footer-link">Inicio</a>
+        <a href="../pags/productos.html" class="footer-link">Productos</a>
+        <a href="../pags/crecimiento.html" class="footer-link">Metas capilares</a>
+        <a href="../pags/nuestrahistoria.html" class="footer-link">Nuestra historia</a>
+        <a href="../pags/iniciarsesion.html" class="footer-link">Iniciar Sesión</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Apoyo</h4>
+        <a href="#" class="footer-link">Política de privacidad</a>
+        <a href="#" class="footer-link">Términos y condiciones</a>
+        <a href="#" class="footer-link">Política de devoluciones y reembolsos</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Ginger Milk Natural Care. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+  <script src="../js/kits.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,677 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --bg-cream: #fbf7f0;
+    --accent-gold: #f5e6cd;
+    --btn-purple: #5a31f4;
+    --text-dark: #2c2a29;
+    --text-muted: #666;
+    --border-color: #e5dfd5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text-dark);
+}
+
+body {
+    background: #F7F1E8;
+}
+
+/* CONTENEDOR PRINCIPAL REPRODUCTOR */
+.product-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 40px auto 80px auto; /* Añadimos 40px arriba para separarlo del Nav */
+    align-items: start; /* Evita que los bloques se estiren raro si no hay imágenes */
+}
+
+@media (max-width: 768px) {
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== COLLAGE DE IMAGENES ===== */
+/* ==========================================================================
+   1. CONTENEDOR PRINCIPAL (Une el collage y la info lado a lado)
+   ========================================================================== */
+.product-container {
+  display: grid;
+  /* 55% del espacio para las fotos y 45% para el texto */
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  max-width: 1400px;
+  margin: 40px auto;
+  padding: 0 24px;
+  align-items: start;
+}
+
+/* ==========================================================================
+   2. COLLAGE DE IMÁGENES
+   ========================================================================== */
+
+.producto-collage {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr; /* ahora son 3 filas */
+  gap: 12px;
+  height: auto;
+  max-height: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* IMAGEN PRINCIPAL */
+
+.collage-img-principal {
+  grid-column: 1;
+  grid-row: 1 / 3;
+
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f5f0eb;
+}
+
+/* SECUNDARIA 1 */
+
+.collage-img-secundaria-1 {
+  grid-column: 2;
+  grid-row: 1;
+
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f5f0eb;
+}
+
+/* SECUNDARIA 2 */
+
+.collage-img-secundaria-2 {
+  grid-column: 2;
+  grid-row: 2;
+
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f5f0eb;
+}
+
+/* NUEVA IMAGEN 3 */
+
+.collage-img-secundaria-3 {
+  grid-column: 1;
+  grid-row: 3;
+
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f5f0eb;
+}
+
+/* NUEVA IMAGEN 4 */
+
+.collage-img-secundaria-4 {
+  grid-column: 2;
+  grid-row: 3;
+
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f5f0eb;
+}
+
+/* NUEVA IMAGEN 5 */
+
+.collage-img-secundaria-5 {
+  grid-column: 1 / 3;
+  grid-row: 4;
+  height: 250px; /* controla el tamaño */
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f5f0eb;
+}
+
+/* TODAS LAS IMÁGENES */
+
+.collage-img-principal img,
+.collage-img-secundaria-1 img,
+.collage-img-secundaria-2 img,
+.collage-img-secundaria-3 img,
+.collage-img-secundaria-4 img,
+.collage-img-secundaria-5 img  
+
+{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+/* EFECTO HOVER */
+
+.collage-img-principal:hover img,
+.collage-img-secundaria-1:hover img,
+.collage-img-secundaria-2:hover img,
+.collage-img-secundaria-3:hover img,
+.collage-img-secundaria-4:hover img, 
+.collage-img-secundaria-5:hover img
+{
+  transform: scale(1.04);
+}
+
+/* ==========================================================================
+   3. SECCIÓN DE INFORMACIÓN
+   ========================================================================== */
+
+.producto-seccion {
+  padding: 0;
+  width: 100%;
+}
+
+/* ==========================================================================
+   4. RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 900px) {
+
+  .product-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .producto-collage {
+    grid-template-columns: 1fr;
+    grid-template-rows:
+      380px
+      200px
+      200px
+      200px
+      200px
+      250px;
+
+    height: auto;
+    max-height: none;
+  }
+
+  .collage-img-principal {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .collage-img-secundaria-1 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .collage-img-secundaria-2 {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .collage-img-secundaria-3 {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .collage-img-secundaria-4 {
+    grid-column: 1;
+    grid-row: 5;
+  }
+}
+
+/* INFORMACIÓN DEL PRODUCTO */
+.stock-warning {
+    display: inline-block;
+    background-color: #F7F1E8;
+    color: #4A3828;
+    font-family: 'Poppins', sans-serif;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--accent-gold);
+    width: 100%;
+}
+
+.product-title {
+    font-size: 2.5rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.product-price {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.payment-split {
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+}
+
+.shop-pay {
+    background-color: #5a31f4;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+/* CONTROLES DE COMPRA */
+.purchase-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    width: 120px;
+    justify-content: space-between;
+    padding: 5px 15px;
+}
+
+.quantity-selector button {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.quantity-selector input {
+    width: 40px;
+    text-align: center;
+    border: none;
+    font-size: 1rem;
+    outline: none;
+}
+
+.btn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.99);
+}
+
+.btn-secondary {
+    background-color:#EFE6D8;
+    color: #4A3828;
+}
+
+.btn-primary {
+    background-color: #eec228;
+    color: white;
+}
+
+.shop-bold {
+    font-style: italic;
+    font-weight: 900;
+    color: #5b4b11;
+}
+
+.more-options {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration: underline;
+}
+
+.legal-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-top: 15px;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: var(--border-color);
+    margin: 30px 0;
+}
+
+.info-block h2 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #4A3828;
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+}
+
+.info-block p {
+    font-size: 0.95rem;
+    color: black;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* TAGS DE BENEFICIOS */
+.benefits-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 25px 0;
+}
+
+.tag {
+    background-color: #EFE6D8;
+    color: #4A3828;
+    font-family:'Poppins', sans-serif;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    border: 1px solid var(--border-color);
+}
+
+/* ACORDEÓN */
+.accordion-item {
+    border-top: 1px solid var(--border-color);
+}
+.accordion-item:last-child {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.accordion-header {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 15px 0;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    color: #4A3828;
+    
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Contenedor que alinea los 4 ingredientes */
+.ingredients-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    padding: 20px 10px;
+    width: 100%;
+}
+
+/* Tarjeta individual de cada ingrediente */
+.ingredient-card {
+    flex: 1; /* Hace que los 4 midan exactamente lo mismo */
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Contenedor circular para la imagen pequeña (estilo estético) */
+.ingredient-img-wrapper {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%; /* Hace que la foto sea redonda */
+    overflow: hidden;
+    background-color: #f5f0eb; /* Fondo crema suave de respaldo */
+    margin-bottom: 12px;
+    border: 1px solid #e5dfd5;
+}
+
+.ingredient-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Evita que la foto se deforme dentro del círculo */
+}
+
+/* Título del ingrediente */
+.ingredient-card h3 {
+    font-size: 0.95rem;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #2c2a29;
+}
+
+
+/* REPLAY RESPONSIVE: En móviles para que no se amontone feo */
+@media (max-width: 600px) {
+    .ingredients-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Se transforma en rejilla de 2x2 */
+        gap: 20px 15px;
+    }
+    
+    .ingredient-card p {
+        max-width: 100%; /* El texto aprovecha todo el espacio en celular */
+    }
+}
+
+/* SECCIÓN CÓMO USAR */
+.how-to-use-section {
+    background-color: #F7F1E8;
+    padding: 60px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    border-radius: 16px;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.use-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .use-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.use-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.step {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+    cursor: pointer;
+}
+
+.step h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.step h3 span {
+    margin-right: 15px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.step.active h3 {
+    color: var(--text-dark);
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+}
+
+.step-desc {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #555;
+    padding-left: 30px;
+}
+
+.use-image img {
+    width: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+/* ==========================================================================
+   MINI CARRUSEL CON FLECHAS
+   ========================================================================== */
+.shop-together-section {
+  clear: both;          /* Rompe cualquier colapso con el acordeón de arriba */
+  margin-top: 110px;     /* Empuja la sección hacia abajo (ajusta a tu gusto) */
+  padding-top: 10px;    /* Espacio extra de seguridad */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.shop-together-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #2c2a29;
+  margin-bottom: 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Envoltura para poder posicionar las flechas en absoluto */
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* Contenedor del Carrusel */
+.shop-together-carousel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+  scrollbar-width: none; /* Firefox */
+}
+
+.shop-together-carousel::-webkit-scrollbar {
+  display: none; /* Chrome, Safari y Edge */
+}
+
+/* Tarjeta individual */
+.shop-item-card {
+  flex: 0 0 160px; /* Ancho fijo de cada tarjeta */
+  display: flex;
+  flex-direction: column;
+  font-family: 'Poppins', sans-serif;
+}
+
+.shop-item-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #f5f0eb;
+  margin-bottom: 10px;
+}
+
+.shop-item-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+/* Botón "+" */
+.shop-item-add {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid #2c2a29;
+  border-top: 1px solid rgba(0,0,0,0.06);
+  color: #2c2a29;
+  font-size: 1.3rem;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.shop-item-card h4 { font-size: 0.9rem; font-weight: 600; color: #2c2a29; margin: 4px 0;  font-family: 'Poppins', sans-serif;}
+.shop-item-price { font-size: 0.85rem; color: #2c2a29; font-weight: bold; }
+
+/* ESTILOS DE LAS FLECHAS DE NAVEGACIÓN */
+.carousel-arrow {
+  position: absolute;
+  top: 35%; /* Centrado vertical aproximado respecto a las imágenes */
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #e5dfd5;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #2c2a29;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.carousel-arrow:hover {
+  background-color: #2c2a29;
+  color: #ffffff;
+}
+
+.arrow-left {
+  left: -15px; /* Sobresale un poco a la izquierda */
+}
+
+.arrow-right {
+  right: -15px; /* Sobresale un poco a la derecha */
+}
+
+/* En pantallas táctiles muy pequeñas, podemos ocultar las flechas ya que se arrastra con el dedo */
+@media (max-width: 500px) {
+  .carousel-arrow {
+    display: none;
+  }
+}

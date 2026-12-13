@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Finalizar Compra de Ginger Milk Natural Care: descubre productos naturales para el cuidado y bienestar del cabello.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Finalizar Compra - Ginger Milk">
+  <meta property="og:description" content="Finalizar Compra de Ginger Milk Natural Care: descubre productos naturales para el cuidado y bienestar del cabello.">
+  <meta property="og:image" content="/img/LogoMarron.png">
+  <meta property="og:url" content="/pags/finalizarcompra.html">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Finalizar Compra - Ginger Milk</title>
+  <link rel="icon" type="image/png" href="../img/logo2.png">
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/carrito.css" />
+  <link rel="stylesheet" href="../css/desccarrito.css" />
+  <link rel="stylesheet" href="../css/finalizarcompra.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <a class="nav-center" href="index.html" aria-label="Volver al inicio">
+      <img src="../img/LogoMarron.png" alt="Logo" class="logo-img">
+    </a>
+
+    <div class="nav-right">
+      <button class="icon-btn" id="searchBtn" aria-label="Buscar">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="22" y2="22" />
+        </svg>
+      </button>
+
+      <button class="icon-btn" id="userbtn" aria-label="mi cuenta"
+        onclick="window.location.href='../pags/iniciarsesion.html'">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+        </svg>
+      </button>
+
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Carrito">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 01-8 0" />
+        </svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── SEARCH OVERLAY ── -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-panel">
+      <div class="search-header">
+        <span class="search-label">BÚSQUEDA</span>
+        <button class="search-close" id="searchClose">✕</button>
+      </div>
+      <div class="search-input-wrap">
+        <input class="search-input" id="searchInput" type="text" placeholder="¿Qué estás buscando?">
+        <svg viewBox="0 0 24 24" class="search-icon-input">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="22" y2="22" />
+        </svg>
+      </div>
+
+      <div class="search-most">
+        <p class="search-most-title">"Creemos que las pequeñas cosas cuentan y que el cuidado es la base del amor y el
+          bienestar."</p>
+      </div>
+    </div>
+    <div class="search-backdrop" id="searchBackdrop"></div>
+  </div>
+
+  <!-- ── CARRITO DRAWER ── -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <div class="cart-panel">
+      <div class="cart-header">
+        <span class="cart-titulo">CARRITO (<span id="cartCount">0</span> ITEMS)</span>
+        <button class="cart-close" id="cartClose">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="cart-vacio">Tu carrito está vacío.</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-wrap">
+          <span>Total</span>
+          <span id="cartTotal">RD$0</span>
+        </div>
+        <a href="desc-carrito.html" class="cart-btn-ir">Ver Carrito</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── MENU DRAWER ── -->
+  <div class="menu-drawer" id="menuDrawer">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <button class="drawer-close" id="drawerClose">✕</button>
+      </div>
+
+      <a class="drawer-nav-item" href="index.html">Inicio</a>
+
+      <div class="drawer-item-wrap">
+        <button class="drawer-nav-item drawer-toggle" data-target="submenu-productos">
+          Productos
+          <svg class="drawer-chevron" viewBox="0 0 10 10">
+            <polyline points="3,2 7,5 3,8" />
+          </svg>
+        </button>
+        <div class="drawer-submenu" id="submenu-productos">
+          <a class="drawer-sub-item" href="../pags/productos.html">Todos los productos</a>
+          <a class="drawer-sub-item" href="../pags/kits.html">Kits</a>
+          <a class="drawer-sub-item" href="../pags/shampoo.html">Shampoo</a>
+          <a class="drawer-sub-item" href="../pags/mascarilla.html">Mascarilla Hidratante</a>
+          <a class="drawer-sub-item" href="../pags/boosters.html">Boosters</a>
+          <a class="drawer-sub-item" href="../pags/ampollas.html">Ampollas</a>
+          <a class="drawer-sub-item" href="../pags/selladores.html">Selladores</a>
+        </div>
+      </div>
+
+      <div class="drawer-item-wrap">
+        <button class="drawer-nav-item drawer-toggle" data-target="submenu-metas">
+          Metas Capilares
+          <svg class="drawer-chevron" viewBox="0 0 10 10">
+            <polyline points="3,2 7,5 3,8" />
+          </svg>
+        </button>
+        <div class="drawer-submenu" id="submenu-metas">
+          <a class="drawer-sub-item" href="../pags/crecimiento.html">Crecimiento</a>
+          <a class="drawer-sub-item" href="../pags/fortalecimiento.html">Fortalecimiento del Pelo</a>
+          <a class="drawer-sub-item" href="../pags/fuerafrizz.html">Fuera Frizz</a>
+          <a class="drawer-sub-item" href="../pags/hidratacion.html">Hidratación Profunda</a>
+          <a class="drawer-sub-item" href="../pags/brillo.html">Brillo y Suavidad</a>
+          <a class="drawer-sub-item" href="../pags/controlgrasa.html">Control Grasa</a>
+          <a class="drawer-sub-item" href="../pags/cuerocabelludo.html">Salud del Cuero Cabelludo</a>
+        </div>
+      </div>
+
+      <a class="drawer-nav-item" href="../pags/nuestrahistoria.html">Nuestra Historia</a>
+    </div>
+  </div>
+
+
+
+  <!-- CONTENIDO -->
+  <section class="checkout-seccion">
+
+    <!-- LADO IZQUIERDO: FORMULARIO -->
+    <div class="checkout-form-lado">
+
+      <!-- CONTACTO -->
+      <div class="checkout-bloque">
+        <div class="checkout-bloque-header">
+          <h2>Contacto</h2>
+          <a href="../pags/iniciarsesion.html" class="checkout-link">Iniciar sesión</a>
+        </div>
+        <div class="checkout-campo">
+          <input type="email" id="correo" placeholder="Correo electrónico" autocomplete="email" required />
+        </div>
+        <label class="checkout-check">
+          <input type="checkbox" />
+          <span>Recibir noticias y ofertas por correo</span>
+        </label>
+      </div>
+
+      <!-- ENTREGA -->
+      <div class="checkout-bloque">
+        <h2>Entrega</h2>
+
+        <div class="checkout-campo">
+          <select id="provincia" required>
+            <option value="">Provincia / Región</option>
+            <option>Distrito Nacional</option>
+            <option>Santiago</option>
+            <option>La Vega</option>
+            <option>San Pedro de Macorís</option>
+            <option>Puerto Plata</option>
+            <option>La Romana</option>
+            <option>San Cristóbal</option>
+            <option>Duarte</option>
+            <option>Espaillat</option>
+            <option>Barahona</option>
+            <option>Azua</option>
+            <option>Monseñor Nouel</option>
+            <option>Monte Plata</option>
+            <option>Hato Mayor</option>
+            <option>El Seibo</option>
+            <option>Samaná</option>
+            <option>María Trinidad Sánchez</option>
+            <option>Sánchez Ramírez</option>
+            <option>Monte Cristi</option>
+            <option>Dajabón</option>
+            <option>Valverde</option>
+            <option>Santiago Rodríguez</option>
+            <option>Elías Piña</option>
+            <option>San Juan</option>
+            <option>Independencia</option>
+            <option>Baoruco</option>
+            <option>Pedernales</option>
+            <option>La Altagracia</option>
+            <option>San José de Ocoa</option>
+            <option>Hermanas Mirabal</option>
+            <option>Peravia</option>
+          </select>
+        </div>
+
+        <div class="checkout-campo-fila">
+          <div class="checkout-campo">
+            <input type="text" id="nombre" placeholder="Nombre" autocomplete="given-name" required />
+          </div>
+          <div class="checkout-campo">
+            <input type="text" id="apellido" placeholder="Apellido" autocomplete="family-name" required />
+          </div>
+        </div>
+
+        <div class="checkout-campo">
+          <input type="text" id="direccion" placeholder="Dirección" autocomplete="street-address" required />
+        </div>
+
+        <div class="checkout-campo-fila">
+          <div class="checkout-campo">
+            <input type="text" id="ciudad" placeholder="Ciudad" />
+          </div>
+          <div class="checkout-campo">
+            <input type="text" id="codigo_postal" placeholder="Código postal" />
+          </div>
+        </div>
+
+        <div class="checkout-campo">
+            <input type="tel" id="telefono" placeholder="Teléfono" autocomplete="tel" required />
+        </div>
+
+        <label class="checkout-check">
+          <input type="checkbox" />
+          <span>Recibir novedades por mensaje de texto</span>
+        </label>
+      </div>
+
+      <!-- METODO DE ENVIO -->
+      <div class="checkout-bloque">
+        <h2>Método de envío</h2>
+        <div class="checkout-envio-msg">
+          <p>Ingresa tu dirección para ver los métodos de envío disponibles.</p>
+        </div>
+      </div>
+
+      <!-- PAGO -->
+      <div class="checkout-bloque">
+        <h2>Pago</h2>
+        <p class="checkout-seguro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          El pedido se registra de forma segura; el pago se coordina contra entrega.
+        </p>
+
+        <div class="checkout-pago-card">
+          <p>Por ahora registramos tu pedido para coordinar el pago y la entrega. No ingreses datos de tarjeta: aún no hay una pasarela de pago conectada.</p>
+          <label class="checkout-check">
+            <input type="radio" name="metodo_pago" value="contra_entrega" checked required />
+            <span>Coordinar pago contra entrega</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- BOTON PAGAR -->
+      <button class="checkout-btn-pagar" onclick="confirmarPedido()">Confirmar pedido</button>
+
+    </div>
+
+    <!-- LADO DERECHO: RESUMEN -->
+    <div class="checkout-resumen-lado">
+
+      <!-- ITEMS -->
+      <div class="checkout-items" id="checkoutItems"></div>
+
+      <div class="checkout-resumen-divisor"></div>
+
+      <!-- CODIGO DESCUENTO -->
+      <div class="checkout-descuento">
+        <input type="text" placeholder="Código de descuento o regalo" />
+        <button>Aplicar</button>
+      </div>
+
+      <div class="checkout-resumen-divisor"></div>
+
+      <!-- TOTALES -->
+      <div class="checkout-totales">
+        <div class="checkout-total-fila">
+          <span>Subtotal</span>
+          <span id="checkoutSubtotal">RD$0</span>
+        </div>
+        <div class="checkout-total-fila">
+          <span>Envío
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"
+              style="vertical-align:middle">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+          </span>
+          <span class="checkout-envio-calc">Ingresa tu dirección</span>
+        </div>
+        <div class="checkout-total-fila checkout-total-grande">
+          <span>Total</span>
+          <span><small>RD$</small> <strong id="checkoutTotal">0</strong></span>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+
+    <div class="footer-grid">
+
+      <!-- Logo -->
+      <div class="footer-logo-wrap">
+        <img src="../img/LogoMarron.png" alt="Ginger Milk" class="footer-logo">
+      </div>
+
+      <!-- Acceso rápido -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Acceso rápido</h4>
+        <a href="../pags/index.html" class="footer-link">Inicio</a>
+        <a href="../pags/productos.html" class="footer-link">Productos</a>
+        <a href="../pags/crecimiento.html" class="footer-link">Metas capilares</a>
+        <a href="nuestrahistoria.html" class="footer-link">Nuestra historia</a>
+        <a href="#" class="footer-link">Reseñas</a>
+        <a href="iniciarsesion.html" class="footer-link">Iniciar Sesión</a>
+      </div>
+
+      <!-- Apoyo -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Apoyo</h4>
+        <a href="#" class="footer-link">Política de privacidad</a>
+        <a href="#" class="footer-link">Términos y condiciones</a>
+        <a href="#" class="footer-link">Política de devoluciones y reembolsos</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Ginger Milk Natural Care. Todos los derechos reservados.</p>
+    </div>
+
+  </footer>
+
+  <script src="../js/script.js"></script>
+  <script src="../js/finalizarcompra.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Leave-In Be Yourself de Ginger Milk Natural Care: descubre productos naturales para el cuidado y bienestar del cabello.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Leave-In Be Yourself — Ginger Milk">
+  <meta property="og:description" content="Leave-In Be Yourself de Ginger Milk Natural Care: descubre productos naturales para el cuidado y bienestar del cabello.">
+  <meta property="og:image" content="/img/LogoMarron.png">
+  <meta property="og:url" content="/subpags/leaveinbeyourself.html">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Leave-In Be Yourself — Ginger Milk</title>
+  <link rel="icon" type="image/png" href="../img/logo2.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/subpag.css">
+  <link rel="stylesheet" href="../css/kits.css">
+  <link rel="stylesheet" href="../css/carrito.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <a class="nav-center" href="../index.html">
+      <img src="../img/LogoMarron.png" alt="Logo" class="logo-img">
+    </a>
+    <div class="nav-right">
+      <button class="icon-btn" id="searchBtn" aria-label="Buscar">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="22" y2="22" />
+        </svg>
+      </button>
+      <button class="icon-btn" aria-label="Mi cuenta">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+        </svg>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Carrito">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 01-8 0" />
+        </svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-panel">
+      <div class="search-header">
+        <span class="search-label">BÚSQUEDA</span>
+        <button class="search-close" id="searchClose">✕</button>
+      </div>
+      <div class="search-input-wrap">
+        <input class="search-input" id="searchInput" type="text" placeholder="¿Qué estás buscando?">
+        <svg viewBox="0 0 24 24" class="search-icon-input">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="22" y2="22" />
+        </svg>
+      </div>
+      <div class="search-most">
+        <p class="search-most-title">"Creemos que las pequeñas cosas cuentan y que el cuidado es la base del amor y el
+          bienestar."</p>
+      </div>
+    </div>
+    <div class="search-backdrop" id="searchBackdrop"></div>
+  </div>
+
+  <!-- ── CARRITO DRAWER ── -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <div class="cart-panel">
+      <div class="cart-header">
+        <span class="cart-titulo">CARRITO (<span id="cartCount">0</span> ITEMS)</span>
+        <button class="cart-close" id="cartClose">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="cart-vacio">Tu carrito está vacío.</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-wrap">
+          <span>Total</span>
+          <span id="cartTotal">RD$0</span>
+        </div>
+        <a href="../pags/desc-carrito.html" class="cart-btn-ir">Ver Carrito</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-drawer" id="menuDrawer">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <button class="drawer-close" id="drawerClose">✕</button>
+      </div>
+      <a class="drawer-nav-item" href="../pags/index.html">Inicio</a>
+      <div class="drawer-item-wrap">
+        <button class="drawer-nav-item drawer-toggle" data-target="submenu-productos">
+          Productos
+          <svg class="drawer-chevron" viewBox="0 0 10 10">
+            <polyline points="3,2 7,5 3,8" />
+          </svg>
+        </button>
+        <div class="drawer-submenu" id="submenu-productos">
+          <a class="drawer-sub-item" href="../pags/productos.html">Todos los productos</a>
+          <a class="drawer-sub-item" href="../pags/kits.html">Kits</a>
+          <a class="drawer-sub-item" href="../pags/shampoo.html">Shampoo</a>
+          <a class="drawer-sub-item" href="../pags/mascarilla.html">Mascarilla Hidratante</a>
+          <a class="drawer-sub-item" href="../pags/boosters.html">Boosters</a>
+          <a class="drawer-sub-item" href="../pags/ampollas.html">Ampollas</a>
+          <a class="drawer-sub-item" href="../pags/selladores.html">Selladores</a>
+        </div>
+      </div>
+      <div class="drawer-item-wrap">
+        <button class="drawer-nav-item drawer-toggle" data-target="submenu-metas">
+          Metas Capilares
+          <svg class="drawer-chevron" viewBox="0 0 10 10">
+            <polyline points="3,2 7,5 3,8" />
+          </svg>
+        </button>
+        <div class="drawer-submenu" id="submenu-metas">
+          <a class="drawer-sub-item" href="../pags/crecimiento.html">Crecimiento</a>
+          <a class="drawer-sub-item" href="../pags/fortalecimiento.html">Fortalecimiento del Pelo</a>
+          <a class="drawer-sub-item" href="../pags/fuerafrizz.html">Fuera Frizz</a>
+          <a class="drawer-sub-item" href="../pags/hidratacion.html">Hidratación Profunda</a>
+          <a class="drawer-sub-item" href="../pags/brillo.html">Brillo y Suavidad</a>
+          <a class="drawer-sub-item" href="../pags/controlgrasa.html">Control Grasa</a>
+          <a class="drawer-sub-item" href="../pags/cuerocabelludo.html">Salud del Cuero Cabelludo</a>
+        </div>
+      </div>
+      <a class="drawer-nav-item" href="../pags/nuestrahistoria.html">Nuestra Historia</a>
+    </div>
+  </div>
+
+  <main class="product-container">
+    <!-- ── COLLAGE DE IMAGENES ── -->
+    <!-- ── COLLAGE DE IMAGENES ── -->
+    <div class="producto-collage">
+
+      <div class="collage-img-principal">
+        <img src="../img/leave-inbeyourself2.jpeg" alt="Shampoo Ginger Milk" />
+      </div>
+
+      <div class="collage-img-secundaria-1">
+        <img src="../img/leave-inbeyourself.png" alt="Shampoo Ginger Milk detalle" />
+      </div>
+
+      <div class="collage-img-secundaria-2">
+        <img src="../img/desc-leavein.png" alt="Shampoo Ginger Milk uso" />
+      </div>
+
+      <div class="collage-img-secundaria-3">
+        <img src="../img/desc-beyourself.png" alt="Nueva imagen 3" />
+      </div>
+
+      <div class="collage-img-secundaria-4">
+        <img src="../img/desc-productos.png " alt="Nueva imagen 4" />
+      </div>
+
+
+
+    </div>
+
+    </div>
+
+    <section class="product-info">
+      <span class="stock-warning">¡Reponer el stock lleva semanas, consigue el tuyo antes de que se agote!</span>
+
+      <h1 class="product-title">Leave-In Be Yourself</h1>
+      <p class="product-price">RD$500</p>
+
+      <div class="purchase-controls">
+        <div class="quantity-selector">
+          <button type="button" onclick="updateQuantity(-1)">-</button>
+          <input type="number" id="quantity" value="1" min="1" readonly>
+          <button type="button" onclick="updateQuantity(1)">+</button>
+        </div>
+
+        <button class="btn btn-secondary">Agregar al Carrito</button>
+        <a href="../pags/finalizarcompra.html" class="btn btn-primary"
+          style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
+          Comprar con <span class="shop-bold" style="margin-left: 4px;">Fixo Cargo</span>
+        </a>
+        <a href="#" class="more-options">Más opciones para comprar</a>
+      </div>
+
+      <p class="legal-text">Al realizar su pedido, usted acepta comprar a Fixo Cargo como comerciante responsable...</p>
+
+      <hr class="divider">
+
+      <div class="info-block">
+        <h2>Descripción</h2>
+        <p>¿Te imaginas tener una varita mágica para tus rizos?</p>
+        <p>¡La tienes con nuestro Leave-In Be Yourself! Con un toque de aceite de ricino para fortalecer, aceite de
+          babasu para hidratar, tus rizos están listos para asumir el mundo. La linaza define y reduce el frizz,
+          mientras que la manteca de murumuru, la jojoba, la karité, el guaraná y la ortiga se unen para dar vida a tus
+          rizos. Esta poción mágica deja tus rizos definidos, manejables y llenos de vida al instante, ¡como por arte de
+          magia!</p>
+      </div>
+
+      <div class="benefits-tags">
+        <span class="tag">Nutre y fortalece evitando su caída.</span>
+        <span class="tag">Hidrata reteniendo la humedad.</span>
+        <span class="tag">Mejora y restaura la flexibilidad de la hebra.</span>
+        <span class="tag">Facilita el peinado.</span>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-item">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            Ingredientes Esenciales <span>▼</span>
+          </button>
+          <div class="accordion-content">
+            <div class="ingredients-grid">
+
+              <div class="ingredient-card">
+                <div class="ingredient-img-wrapper">
+                  <img src="../img/aceitericino.jpeg" alt="Aceite de jengibre">
+                </div>
+                <h3>Aceite de Ricino</h3>
+              </div>
+
+              <div class="ingredient-card">
+                <div class="ingredient-img-wrapper">
+                  <img src="../img/mantecamurumuru.jpg" alt="Aceite de ricino">
+                </div>
+                <h3>Manteca de Murumuru</h3>
+              </div>
+
+              <div class="ingredient-card">
+                <div class="ingredient-img-wrapper">
+                  <img src="../img/extractolinaza.jpg" alt="Aceite esencial de limón">
+                </div>
+                <h3>Extracto de Linaza</h3>
+              </div>
+
+              <div class="ingredient-card">
+                <div class="ingredient-img-wrapper">
+                  <img src="../img/jugoaloevera.jpg" alt="Extracto de manzanilla">
+                </div>
+                <h3>Jugo de Aloe Vera</h3>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header" onclick="toggleAccordion(this)">
+            Todos los Ingredientes <span>▼</span>
+          </button>
+          <div class="accordion-content">
+            <p class="full-ingredients">Agua purificada, Glicerina, Aceite de semilla de ricino (Ricinus communis),
+              Carbonato de dicaprililo, Alcohol cetearílico, Aceite de semilla de babasú (Orbignya speciosa), Extracto
+              de semilla de lino (Linum usitatissimum), Extracto de raíz de jengibre (Zingiber officinale), Manteca de
+              semilla de murumuru (Astrocaryum murumuru), Jugo de hoja de aloe vera (Aloe barbadensis), Aceite de
+              semilla de jojoba (Simmondsia chinensis), Manteca de karité (Butyrospermum parkii), Extracto de semilla de
+              guaraná (Paullinia cupana), Extracto de flor de manzanilla (Chamomilla recutita), Extracto de hoja de
+              ortiga (Urtica dioica), Ácido cítrico, Benzoato de sodio, Fragancia.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="shop-together-section">
+        <h3 class="shop-together-title">Comprar en conjunto</h3>
+
+        <div class="carousel-wrapper">
+
+          <button class="carousel-arrow arrow-left" onclick="scrollCarousel(-1)">‹</button>
+
+          <div class="shop-together-carousel" id="shopCarousel">
+
+            <div class="shop-item-card">
+              <div class="shop-item-img-wrap">
+                <img src="../img/shampoobeyourself.png" alt="Serum Capilar">
+                <button class="shop-item-add" onclick="alert('¡Shampoo agregado!')">+</button>
+              </div>
+              <h4>Shampoo</h4>
+              <p class="shop-item-price">RD$650</p>
+            </div>
+
+            <div class="shop-item-card">
+              <div class="shop-item-img-wrap">
+                <img src="../img/gelderizosbeyourself.jpeg" alt="Hair Mask">
+                <button class="shop-item-add" onclick="alert('¡Gel de Rizos agregado!')">+</button>
+              </div>
+              <h4>Gel de Rizos</h4>
+              <p class="shop-item-price">RD$750</p>
+            </div>
+
+            <div class="shop-item-card">
+              <div class="shop-item-img-wrap">
+                <img src="../img/mascarillabeyourself.png" alt="Shampoo">
+                <button class="shop-item-add" onclick="alert('¡Mascarilla agregada!')">+</button>
+              </div>
+              <h4>Mascarilla</h4>
+              <p class="shop-item-price">RD$700</p>
+            </div>
+
+
+
+          </div>
+
+          <button class="carousel-arrow arrow-right" onclick="scrollCarousel(1)">›</button>
+
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <section class="how-to-use-section">
+    <h2 class="section-title">¿Cómo usar el producto?</h2>
+    <div class="use-grid">
+      <div class="use-steps">
+        <div class="step active" onclick="activateStep(1)">
+          <h3><span>1</span> Aplicar sobre el cabello limpio y húmedo.</h3>
+        </div>
+        <div class="step" onclick="activateStep(2)">
+          <h3><span>2</span> No enjuagar o aclarar.</h3>
+        </div>
+
+      </div>
+      <div class="use-image">
+        <img src="../img/desc-beyourself1.png" alt="Paso a paso aplicación">
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="footer">
+    <div class="footer-grid">
+
+      <div class="footer-logo-wrap">
+        <img src="../img/LogoMarron.png" alt="Ginger Milk" class="footer-logo">
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Acceso rápido</h4>
+        <a href="../pags/index.html" class="footer-link">Inicio</a>
+        <a href="../pags/productos.html" class="footer-link">Productos</a>
+        <a href="../pags/crecimiento.html" class="footer-link">Metas capilares</a>
+        <a href="../pags/nuestrahistoria.html" class="footer-link">Nuestra historia</a>
+        <a href="../pags/iniciarsesion.html" class="footer-link">Iniciar Sesión</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Apoyo</h4>
+        <a href="#" class="footer-link">Política de privacidad</a>
+        <a href="#" class="footer-link">Términos y condiciones</a>
+        <a href="#" class="footer-link">Política de devoluciones y reembolsos</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Ginger Milk Natural Care. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+  <script src="../js/productos.js"></script>
+  <script src="../js/kits.js"></script>
+  <script src="../js/subpags.js"></script>
+
+</body>
+
+</html>

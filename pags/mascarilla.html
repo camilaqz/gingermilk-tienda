@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mascarillas de Ginger Milk Natural Care: descubre productos naturales para el cuidado y bienestar del cabello.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Mascarillas — Ginger Milk">
+  <meta property="og:description" content="Mascarillas de Ginger Milk Natural Care: descubre productos naturales para el cuidado y bienestar del cabello.">
+  <meta property="og:image" content="/img/LogoMarron.png">
+  <meta property="og:url" content="/pags/mascarilla.html">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Mascarillas — Ginger Milk</title>
+  <link rel="icon" type="image/png" href="../img/logo2.png">
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/productos.css" />
+  <link rel="stylesheet" href="../css/carrito.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <a class="nav-center" href="../index.html">
+      <img src="../img/LogoMarron.png" alt="Logo" class="logo-img">
+    </a>
+    <div class="nav-right">
+      <button class="icon-btn" id="searchBtn" aria-label="Buscar">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="22" y2="22" />
+        </svg>
+      </button>
+      <button class="icon-btn" aria-label="Mi cuenta">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+        </svg>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Carrito">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 01-8 0" />
+        </svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── CARRITO DRAWER ── -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <div class="cart-panel">
+      <div class="cart-header">
+        <span class="cart-titulo">CARRITO (<span id="cartCount">0</span> ITEMS)</span>
+        <button class="cart-close" id="cartClose">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="cart-vacio">Tu carrito está vacío.</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-wrap">
+          <span>Total</span>
+          <span id="cartTotal">RD$0</span>
+        </div>
+        <a href="../pags/desc-carrito.html" class="cart-btn-ir">Ver Carrito</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SEARCH OVERLAY ── -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-panel">
+      <div class="search-header">
+        <span class="search-label">BÚSQUEDA</span>
+        <button class="search-close" id="searchClose">✕</button>
+      </div>
+      <div class="search-input-wrap">
+        <input class="search-input" id="searchInput" type="text" placeholder="¿Qué estás buscando?">
+        <svg viewBox="0 0 24 24" class="search-icon-input">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="22" y2="22" />
+        </svg>
+      </div>
+      <div class="search-most">
+        <p class="search-most-title">"Creemos que las pequeñas cosas cuentan y que el cuidado es la base del amor y el
+          bienestar."</p>
+      </div>
+    </div>
+    <div class="search-backdrop" id="searchBackdrop"></div>
+  </div>
+
+  <!-- ── CARRITO DRAWER ── -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <div class="cart-panel">
+      <div class="cart-header">
+        <span class="cart-titulo">CARRITO (<span id="cartCount">0</span> ITEMS)</span>
+        <button class="cart-close" id="cartClose">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="cart-vacio">Tu carrito está vacío.</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-wrap">
+          <span>Total</span>
+          <span id="cartTotal">RD$0</span>
+        </div>
+        <a href="../pags/desc-carrito.html" class="cart-btn-ir">Ver Carrito</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MENU DRAWER ── -->
+  <div class="menu-drawer" id="menuDrawer">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <button class="drawer-close" id="drawerClose">✕</button>
+      </div>
+      <a class="drawer-nav-item" href="../pags/index.html">Inicio</a>
+      <div class="drawer-item-wrap">
+        <button class="drawer-nav-item drawer-toggle" data-target="submenu-productos">
+          Productos
+          <svg class="drawer-chevron" viewBox="0 0 10 10">
+            <polyline points="3,2 7,5 3,8" />
+          </svg>
+        </button>
+        <div class="drawer-submenu" id="submenu-productos">
+          <a class="drawer-sub-item" href="../pags/productos.html">Todos los productos</a>
+          <a class="drawer-sub-item" href="../pags/kits.html">Kits</a>
+          <a class="drawer-sub-item" href="../pags/shampoo.html">Shampoo</a>
+          <a class="drawer-sub-item" href="../pags/mascarilla.html">Mascarilla Hidratante</a>
+          <a class="drawer-sub-item" href="../pags/boosters.html">Boosters</a>
+          <a class="drawer-sub-item" href="../pags/ampollas.html">Ampollas</a>
+          <a class="drawer-sub-item" href="../pags/selladores.html">Selladores</a>
+        </div>
+      </div>
+      <div class="drawer-item-wrap">
+        <button class="drawer-nav-item drawer-toggle" data-target="submenu-metas">
+          Metas Capilares
+          <svg class="drawer-chevron" viewBox="0 0 10 10">
+            <polyline points="3,2 7,5 3,8" />
+          </svg>
+        </button>
+        <div class="drawer-submenu" id="submenu-metas">
+          <a class="drawer-sub-item" href="../pags/crecimiento.html">Crecimiento</a>
+          <a class="drawer-sub-item" href="../pags/fortalecimiento.html">Fortalecimiento del Pelo</a>
+          <a class="drawer-sub-item" href="../pags/fuerafrizz.html">Fuera Frizz</a>
+          <a class="drawer-sub-item" href="../pags/hidratacion.html">Hidratación Profunda</a>
+          <a class="drawer-sub-item" href="../pags/brillo.html">Brillo y Suavidad</a>
+          <a class="drawer-sub-item" href="../pags/controlgrasa.html">Control Grasa</a>
+          <a class="drawer-sub-item" href="../pags/cuerocabelludo.html">Salud del Cuero Cabelludo</a>
+        </div>
+      </div>
+      <a class="drawer-nav-item" href="../pags/nuestrahistoria.html">Nuestra Historia</a>
+      <a class="drawer-nav-item" href="#">Contáctanos</a>
+    </div>
+  </div>
+
+  <!-- ── HERO MASCARILLA ── -->
+  <div class="productos-hero">
+    <video class="productos-hero-img" autoplay muted loop playsinline>
+      <source src="../videos/banner4.mp4" type="video/mp4">
+    </video>
+    <div class="productos-hero-overlay"></div>
+    <div class="productos-hero-content">
+      <h1 class="productos-hero-title">La caricia que tu cabello pedía a gritos.</h1>
+      <p class="productos-hero-desc">Hidratación intensa con extractos botánicos que restauran la vida de tu fibra
+        capilar, de raíz a puntas.</p>
+      <a href="#mascarilla-inicio" class="productos-hero-arrow">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 5 L12 19 M6 13 L12 19 L18 13" stroke="#fff" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div id="mascarilla-inicio"></div>
+
+  <!-- ── PÁGINA MASCARILLA ── -->
+  <main class="productos-page">
+
+    <div class="productos-header">
+      <h1 class="productos-page-title">Mascarilla Hidratante</h1>
+      <p class="productos-count" id="productosCount">0 productos</p>
+    </div>
+
+    <div class="productos-filtros">
+      <span class="filtro-label">Ordenar por precio:</span>
+      <div class="filtro-btns">
+        <button class="filtro-btn active" data-orden="default">Todos los precios</button>
+        <button class="filtro-btn" data-orden="asc">Menor precio</button>
+        <button class="filtro-btn" data-orden="desc">Mayor precio</button>
+      </div>
+    </div>
+
+    <div class="productos-page-grid" id="productosGrid">
+
+      <div class="producto-card" data-precio="1000">
+        <div class="producto-img-wrap">
+          <img src="../img/mascarilla-begenerous.png" class="producto-img producto-img--principal">
+          <img src="../img/mascarilla-begenerous2.png" class="producto-img producto-img--hover">
+        </div>
+        <p class="producto-nombre">Mascarilla Capilar Nutritiva e Hidratante | BE GENEROUS | 17 OZ / 500 ML</p>
+        <p class="producto-precio">RD$1,000</p>
+
+        <a href="../subpags/mascarillabegenerous.html" class="enlace-fantasma"></a>
+
+        <button class="btn-carrito">Agregar al carrito</button>
+      </div>
+
+      <div class="producto-card" data-precio="1200">
+        <div class="producto-img-wrap">
+          <img src="../img/mascarillabebold.png" class="producto-img producto-img--principal">
+          <img src="../img/mascarillabebold2.jpeg" class="producto-img producto-img--hover">
+        </div>
+        <p class="producto-nombre">Mascarilla Reparadora para cabellos maltratados | BE BOLD | 17 OZ / 500 ML</p>
+        <p class="producto-precio">RD$1,200</p>
+
+        <a href="../subpags/mascarillabebold.html" class="enlace-fantasma"></a>
+
+        <button class="btn-carrito">Agregar al carrito</button>
+      </div>
+
+      <div class="producto-card" data-precio="900">
+        <div class="producto-img-wrap">
+          <img src="../img/mascarillabefree.jpeg" class="producto-img producto-img--principal">
+          <img src="../img/mascarillabefree2.jpeg" class="producto-img producto-img--hover">
+        </div>
+        <p class="producto-nombre">Mascarilla Refrescante Hidratante | Control Caspa | BE FREE | 8 OZ / 240 ML</p>
+        <p class="producto-precio">RD$900</p>
+
+        <a href="../subpags/mascarillabefree.html" class="enlace-fantasma"></a>
+
+        <button class="btn-carrito">Agregar al carrito</button>
+      </div>
+
+      <div class="producto-card" data-precio="700">
+        <div class="producto-img-wrap">
+          <img src="../img/mascarillabeyourself.png" class="producto-img producto-img--principal">
+          <img src="../img/mascarillabeyourself2.jpeg" class="producto-img producto-img--hover">
+        </div>
+        <p class="producto-nombre">Mascarilla Hidratante | Para pelo Rizado y Crespos | BE YOURSELF | 17 OZ / 500 ML</p>
+        <p class="producto-precio">RD$700</p>
+
+        <a href="../subpags/mascarillabeyourself.html" class="enlace-fantasma"></a>
+
+        <button class="btn-carrito">Agregar al carrito</button>
+      </div>
+
+
+
+    </div>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+
+    <div class="footer-grid">
+
+      <!-- Logo -->
+      <div class="footer-logo-wrap">
+        <img src="../img/LogoMarron.png" alt="Ginger Milk" class="footer-logo">
+      </div>
+
+      <!-- Acceso rápido -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Acceso rápido</h4>
+        <a href="../pags/index.html" class="footer-link">Inicio</a>
+        <a href="../pags/productos.html" class="footer-link">Productos</a>
+        <a href="../pags/crecimiento.html" class="footer-link">Metas capilares</a>
+        <a href="../pags/nuestrahistoria.html" class="footer-link">Nuestra historia</a>
+        <a href="../pags/iniciarsesion.html" class="footer-link">Iniciar Sesión</a>
+      </div>
+
+      <!-- Apoyo -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Apoyo</h4>
+        <a href="#" class="footer-link">Política de privacidad</a>
+        <a href="#" class="footer-link">Términos y condiciones</a>
+        <a href="#" class="footer-link">Política de devoluciones y reembolsos</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Ginger Milk Natural Care. Todos los derechos reservados.</p>
+    </div>
+
+  </footer>
+  <script src="../js/script.js"></script>
+  <script src="../js/productos.js"></script>
+</body>
+
+</html>
