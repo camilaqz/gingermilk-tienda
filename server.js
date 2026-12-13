@@ -8,10 +8,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// ✅ Conexión a Supabase (forzando IPv4 para evitar ENETUNREACH)
+// ✅ Pega aquí TU connection string de Supabase (con tu contraseña real)
 const DATABASE_URL = process.env.DATABASE_URL || 'postgresql://postgres:KpCr1319pf2026@db.upkfixfnuvrcoobhkubu.supabase.co:5432/postgres';
 
-// Desarmamos la URL en partes para forzar IPv4
+// ✅ Desarmamos la URL y FORZAMOS IPv4 (family: 4) para evitar ENETUNREACH en Render
 let poolConfig;
 try {
     const url = new URL(DATABASE_URL);
@@ -22,13 +22,14 @@ try {
         password: decodeURIComponent(url.password),
         database: url.pathname.slice(1),
         ssl: { rejectUnauthorized: false },
-        connectionTimeoutMillis: 10000,
+        family: 4,                    // ← ESTO fuerza IPv4 y arregla el error
+        connectionTimeoutMillis: 15000,
         idleTimeoutMillis: 30000,
         max: 10
     };
 } catch (e) {
     console.error('❌ DATABASE_URL inválida:', e.message);
-    poolConfig = { connectionString: DATABASE_URL, ssl: { rejectUnauthorized: false } };
+    poolConfig = { connectionString: DATABASE_URL, ssl: { rejectUnauthorized: false }, family: 4 };
 }
 
 const pool = new Pool(poolConfig);
