@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+/* CORRECCIÓN: las fuentes se cargan desde el HTML para evitar @import bloqueantes. */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;

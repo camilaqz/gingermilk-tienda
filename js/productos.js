@@ -1,6 +1,9 @@
+/* CORRECCIÓN: aislar el catálogo y omitir su inicialización en páginas sin listado. */
+(() => {
 // ── FILTRO POR PRECIO ──
 const filtroBtns = document.querySelectorAll('.filtro-btn');
 const grid = document.getElementById('productosGrid');
+if (!grid) return;
 const count = document.getElementById('productosCount');
 const pagination = document.getElementById('productosPagination');
 const pageSize = 8;
@@ -8,14 +11,15 @@ const cards = Array.from(grid.querySelectorAll('.producto-card'));
 let currentPage = 1;
 
 function renderProducts(page) {
-  const pageCount = Math.ceil(cards.length / pageSize);
+  const pageCount = pagination ? Math.ceil(cards.length / pageSize) : 1;
   currentPage = Math.max(1, Math.min(page, pageCount));
 
   cards.forEach((card, index) => {
-    card.hidden = index < (currentPage - 1) * pageSize || index >= currentPage * pageSize;
+    card.hidden = Boolean(pagination) && (index < (currentPage - 1) * pageSize || index >= currentPage * pageSize);
   });
-  count.textContent = `${cards.length} productos`;
+  if (count) count.textContent = `${cards.length} productos`;
 
+  if (!pagination) return;
   pagination.replaceChildren();
   if (pageCount <= 1) return;
 
@@ -58,3 +62,4 @@ filtroBtns.forEach(btn => {
 });
 
 renderProducts(1);
+})();

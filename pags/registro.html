@@ -7,11 +7,14 @@
     <meta name="robots" content="noindex, nofollow">
     <meta property="og:title" content="Crear cuenta | Ginger Milk">
     <meta property="og:description" content="Crea tu cuenta de cliente en Ginger Milk Natural Care.">
-    <meta property="og:image" content="/img/LogoMarron.png">
+    <meta property="og:image" content="/img/LogoMarron.webp">
     <meta property="og:url" content="/pags/registro.html">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Crear cuenta | Ginger Milk</title>
-    <link rel="stylesheet" href="../dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../dashboard.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
@@ -23,7 +26,7 @@
                     <span class="sub">NATURAL CARE</span>
                 </div>
                 <div>
-                    <h3>Tu cuidado comienza aquí</h3>
+                    <h2>Tu cuidado comienza aquí</h2>
                     <p>Crea una cuenta para disfrutar y dar seguimiento a tus compras.</p>
                 </div>
             </section>
@@ -32,25 +35,25 @@
                 <h2>Crear cuenta</h2>
                 <form id="register-form" class="modal-form" autocomplete="on">
                     <label for="nombre">Nombre</label>
-                    <input type="text" id="nombre" name="Nombre" autocomplete="given-name" required>
+                    <input type="text" id="nombre" name="Nombre" autocomplete="given-name" required aria-label="Nombre">
 
                     <label for="apellido">Apellido</label>
-                    <input type="text" id="apellido" name="Apellido" autocomplete="family-name" required>
+                    <input type="text" id="apellido" name="Apellido" autocomplete="family-name" required aria-label="Apellido">
 
                     <label for="cedula">Cédula</label>
                     <input type="text" id="cedula" name="Cedula" autocomplete="off" required>
 
                     <label for="correo">Correo electrónico</label>
-                    <input type="email" id="correo" name="Correo" autocomplete="email" required>
+                    <input type="email" id="correo" name="Correo" autocomplete="email" required aria-label="Correo electrónico">
 
                     <label for="contrasena">Contraseña (mínimo 8 caracteres)</label>
                     <input type="password" id="contrasena" name="contrasena" minlength="8" autocomplete="new-password" required>
 
                     <label for="telefono">Teléfono</label>
-                    <input type="tel" id="telefono" name="Telefono" autocomplete="tel" required>
+                    <input type="tel" id="telefono" name="Telefono" autocomplete="tel" required aria-label="Teléfono">
 
                     <label for="direccion">Dirección específica</label>
-                    <input type="text" id="direccion" name="Direccion" autocomplete="street-address" required>
+                    <input type="text" id="direccion" name="Direccion" autocomplete="street-address" required aria-label="Dirección">
 
                     <label for="id_municipio">Ciudad / Provincia</label>
                     <select id="id_municipio" name="ID_Municipio" autocomplete="address-level1" required>
@@ -74,6 +77,6 @@
         </main>
     </div>
 
-    <script src="../js/registro.js"></script>
+    <script defer src="../js/registro.min.js"></script>
 </body>
 </html>

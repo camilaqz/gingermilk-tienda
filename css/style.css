@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+/* CORRECCI?N: las fuentes se cargan desde HTML con preconnect y display=swap. */
 :root {
   --bg-cream: #F7F1E8;
   --bg-card: #FFFFFF;
@@ -302,7 +302,7 @@ body {
   color: var(--brown-dark);
   letter-spacing: 1px;
 }
-.search-input::placeholder { color: rgba(74, 56, 40, 0.35); }
+.search-input::placeholder { color: #6D5946; }
 
 .search-icon-input {
   width: 18px;
@@ -363,7 +363,7 @@ body {
   display: block;
   flex: 0 0 82px;
   margin-bottom: 8px;
-  background: url("../img/logonew.png") center / 168px auto no-repeat;
+  background: url("../img/logonew.webp") center / 168px auto no-repeat;
   border-bottom: 1px solid var(--border-soft);
   mix-blend-mode: multiply;
 }
@@ -546,13 +546,14 @@ body {
 }
 .col-card:hover .col-img { transform: scale(1.04); }
 
+/* CORRECCIÓN: oscurece el fondo bajo los textos para asegurar contraste AA. */
 .col-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(0, 0, 0, 0.55) 0%,
-    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.6) 50%,
     transparent 100%
   );
 }
@@ -843,7 +844,7 @@ body {
 
 .timeline-card-price {
   font-size: 15px; /* Precio más grande */
-  color: #888;
+  color: #6D5946;
   margin: 0 !important;
 }
 
@@ -1087,7 +1088,7 @@ body {
 .timeline-label {
   font-family: 'Poppins', sans-serif;
   font-size: 14px;
-  color: #999;
+  color: #6D5946;
   font-weight: 500;
   transition: color 0.3s ease;
 }
@@ -1558,7 +1559,7 @@ body {
   font-family: 'Poppins', sans-serif;
   font-size: 13px;
   font-weight: 400;
-  color: rgba(74, 56, 40, 0.55);
+  color: #5E4E42;
   text-decoration: none;
   transition: color .2s;
 }
@@ -1593,11 +1594,78 @@ body {
 .footer-bottom p {
   font-family: 'Poppins', sans-serif;
   font-size: 12px;
-  color: rgba(74, 56, 40, 0.4);
+  color: #6D5946;
+}
+
+/* CORRECCIÓN: enlaces y controles mantienen contraste AA y áreas táctiles amplias. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
+  button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  /* CORRECCI?N: los iconos conservan un objetivo de 24 px y separacion suficiente. */
+  .icon-btn {
+    min-width: 24px;
+  }
+  .drawer-nav-item,
+  .drawer-sub-item,
+  .footer-link,
+  .hero-btn,
+  .col-link,
+  .cart-btn-ir {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .drawer-nav-item,
+  .drawer-sub-item,
+  .footer-link {
+    width: 100%;
+  }
+  /* CORRECCI?N: mantener visibles los puntos y ofrecer un objetivo tactil de 24 px. */
+  .rutina-dots {
+    gap: 8px;
+  }
+  .rutina-dot {
+    position: relative;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    background: transparent;
+  }
+  .rutina-dot::before {
+    position: absolute;
+    inset: 0;
+    width: 7px;
+    height: 7px;
+    margin: auto;
+    border-radius: 50%;
+    background: rgba(74, 56, 40, 0.2);
+    content: "";
+  }
+  .rutina-dot.active {
+    background: transparent;
+    transform: none;
+  }
+  .rutina-dot.active::before {
+    background: var(--brown-dark);
+    transform: scale(1.3);
+  }
   .timeline-nav {
     max-width: 100%;
     padding: 0 12px;
@@ -1625,7 +1693,8 @@ body {
     height: 76px;
   }
   .nav-right {
-    gap: 0;
+    /* CORRECCIÓN: separar los controles táctiles incluso en pantallas estrechas. */
+    gap: 4px;
   }
   .icon-btn {
     padding: 6px;
@@ -1661,7 +1730,7 @@ body {
     height: 68px;
   }
   .nav-right {
-    max-width: 70px;
+    max-width: none;
   }
   .icon-btn {
     padding: 3px;
@@ -1706,7 +1775,7 @@ body {
     height: 58px;
   }
   .nav-right {
-    max-width: 78px;
+    max-width: none;
     flex-shrink: 0;
   }
   .icon-btn {

@@ -1,24 +1,27 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Panel interno de Ginger Milk Natural Care: descubre productos naturales para el cuidado y bienestar del cabello.">
   <meta name="robots" content="noindex, nofollow">
   <meta property="og:title" content="Panel interno - Ginger Milk">
   <meta property="og:description" content="Panel interno de Ginger Milk Natural Care: descubre productos naturales para el cuidado y bienestar del cabello.">
-  <meta property="og:image" content="/img/LogoMarron.png">
+  <meta property="og:image" content="/img/LogoMarron.webp">
   <meta property="og:url" content="/pags/panel-interno.html">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Panel interno - Ginger Milk</title>
-  <link rel="icon" type="image/png" href="../img/logo2.png">
-  <link rel="stylesheet" href="../css/panel-interno.css">
+  <link rel="icon" type="image/png" href="../img/logo2.webp">
+  <link rel="stylesheet" href="../css/panel-interno.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body hidden>
   <header class="panel-header">
     <a class="brand" href="panel-interno.html" aria-label="Panel interno Ginger Milk">
-      <img src="../img/LogoMarron.png" alt="Ginger Milk">
+      <!-- CORRECCIÓN: imágenes responsivas con dimensiones y carga diferida -->
+    <img src="../img/LogoMarron.webp" alt="Ginger Milk" decoding="async" loading="eager" width="1200" height="1200" srcset="../img/LogoMarron-480.webp 480w, ../img/LogoMarron-960.webp 960w" sizes="300px">
       <span>Panel interno</span>
     </a>
     <div class="session-controls">
@@ -53,6 +56,6 @@
     </section>
   </main>
 
-  <script src="../js/panel-interno.js"></script>
+  <script defer src="../js/panel-interno.min.js"></script>
 </body>
 </html>

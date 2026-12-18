@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
-
+/* CORRECCIÓN: las fuentes se cargan desde el HTML para evitar @import bloqueantes. */
 :root {
     --bg-cream: #fbf7f0;
     --accent-gold: #f5e6cd;
@@ -320,7 +319,8 @@ body {
 
 .btn-primary {
     background-color: #eec228;
-    color: white;
+    /* CORRECCIÓN: texto oscuro legible sobre el amarillo de marca. */
+    color: #4A3828;
 }
 
 .shop-bold {

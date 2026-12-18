@@ -1,4 +1,5 @@
 const express = require('express');
+const compression = require('compression');
 const { Pool } = require('pg');
 const cors = require('cors');
 const crypto = require('crypto');
@@ -6,6 +7,8 @@ const path = require('path');
 
 
 const app = express();
+// CORRECCI?N: comprimir HTML, CSS y JavaScript en las respuestas compatibles.
+app.use(compression());
 app.use(cors());
 app.use(express.json());
 
@@ -122,6 +125,8 @@ app.get('/dashboard_admin.html', sendProtectedDashboard('administrator', 'dashbo
 app.get('/dashboard_cliente.html', sendProtectedDashboard('customer', 'dashboard_cliente.html'));
 app.get('/dashboard.css', (_req, res) => res.sendFile(path.join(__dirname, 'dashboard.css')));
 app.get('/dashboard.js', (_req, res) => res.sendFile(path.join(__dirname, 'dashboard.js')));
+app.get('/dashboard.min.css', (_req, res) => res.sendFile(path.join(__dirname, 'dashboard.min.css')));
+app.get('/dashboard.min.js', (_req, res) => res.sendFile(path.join(__dirname, 'dashboard.min.js')));
 
 const hashPassword = (password, salt = crypto.randomBytes(16).toString('hex')) => new Promise((resolve, reject) => {
     crypto.scrypt(password, salt, 64, (error, derivedKey) => {

@@ -3,6 +3,7 @@ function changeImage(thumbnail) {
     // Cambiar la imagen destacada principal
     const featuredImage = document.getElementById('featured-image');
     featuredImage.src = thumbnail.src;
+    featuredImage.removeAttribute('srcset');
     featuredImage.alt = thumbnail.alt;
 
     // Actualizar clase activa en miniaturas

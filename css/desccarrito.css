@@ -24,7 +24,8 @@
 .carritopage-count {
   font-size: 14px;
   font-weight: 300;
-  color: #888;
+  /* CORRECCIÓN: textos secundarios con contraste AA sobre superficies claras. */
+  color: #6D5946;
 }
 
 /* ===== BODY: PRODUCTOS + RESUMEN ===== */
@@ -43,7 +44,7 @@
   border-bottom: 0.5px solid #e0e0e0;
   font-size: 13px;
   font-weight: 500;
-  color: #888;
+  color: #6D5946;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -92,7 +93,7 @@
 .carrito-item-precio-unit {
   font-size: 13px;
   font-weight: 300;
-  color: #888;
+  color: #6D5946;
   margin-top: 4px;
 }
 
@@ -173,7 +174,7 @@
 .carritopage-vacio p {
   font-size: 15px;
   font-weight: 300;
-  color: #888;
+  color: #6D5946;
 }
 
 .carritopage-btn-seguir {

@@ -24,7 +24,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="cart-item-dinamico" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
                     <div class="cart-item-izquierda" style="display: flex; gap: 15px; align-items: center;">
                         <div class="cart-item-img-wrapper" style="position: relative;">
-                            <img src="${item.imagen || '../img/logo2.png'}" alt="${item.nombre}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid #eee;">
+                            <!-- CORRECCIÓN: la imagen del producto reserva espacio antes de cargarse. -->
+                            <img src="${item.imagen || '../img/logo2.webp'}" alt="${item.nombre}" width="60" height="60" sizes="60px" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid #eee;" decoding="async" loading="lazy">
                             <div class="cart-item-badge" style="position: absolute; top: -5px; right: -5px; background: rgba(0,0,0,0.6); color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 12px;">${item.cantidad}</div>
                         </div>
                         <div class="cart-item-detalles">

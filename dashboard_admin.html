@@ -1,21 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- CORRECCION: conectar al dominio de fuentes antes de solicitar la hoja de estilos. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Panel Administrativo de Ginger Milk Natural Care: descubre productos naturales para el cuidado y bienestar del cabello.">
   <meta name="robots" content="noindex, nofollow">
   <meta property="og:title" content="GingerMilk Natural Care | Panel Administrativo">
   <meta property="og:description" content="Panel Administrativo de Ginger Milk Natural Care: descubre productos naturales para el cuidado y bienestar del cabello.">
-  <meta property="og:image" content="/img/LogoMarron.png">
+  <meta property="og:image" content="/img/LogoMarron.webp">
   <meta property="og:url" content="/dashboard_admin.html">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>GingerMilk Natural Care | Panel Administrativo</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="dashboard.min.css">
 </head>
 <body hidden>
 
@@ -24,46 +26,47 @@
     <div class="app-layout">
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-brand">
-                <h1 class="brand-logo"><img src="img/LogoMarron.png" alt="Ginger Milk Natural Care"></h1>
+                <h1 class="brand-logo"><!-- CORRECCIÓN: imágenes responsivas con dimensiones y carga diferida -->
+                <img src="img/LogoMarron.webp" alt="Ginger Milk Natural Care" width="1200" height="1200" srcset="img/LogoMarron-480.webp 480w, img/LogoMarron-960.webp 960w" sizes="300px" decoding="async" loading="lazy"></h1>
                 <span class="brand-sub">PANEL ADMINISTRATIVO</span>
                 <button class="close-sidebar-btn" id="closeSidebar" aria-label="Cerrar menú">
-                    <i class="fa-solid fa-xmark"></i>
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
             </div>
 
             <nav class="sidebar-nav">
                 <p class="nav-label">PANEL GENERAL</p>
                 <a href="#" class="nav-item active" data-view="view-inicio">
-                    <i class="fa-solid fa-house"></i> Dashboard
+                    <i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard
                 </a>
                 <a href="#" class="nav-item" data-view="view-pedidos">
-                    <i class="fa-solid fa-bag-shopping"></i> Pedidos
+                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Pedidos
                 </a>
                 <a href="#" class="nav-item" data-view="view-inventario">
-                    <i class="fa-solid fa-boxes-stacked"></i> Control de Inventario
+                    <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Control de Inventario
                 </a>
                 <a href="#" class="nav-item" data-view="view-estrella">
-                    <i class="fa-solid fa-star"></i> Productos Estrella
+                    <i class="fa-solid fa-star" aria-hidden="true"></i> Productos Estrella
                 </a>
                 <a href="#" class="nav-item" data-view="view-usuarios">
-                    <i class="fa-solid fa-users-gear"></i> Usuarios y Permisos
+                    <i class="fa-solid fa-users-gear" aria-hidden="true"></i> Usuarios y Permisos
                 </a>
 
                 <p class="nav-label">ANÁLISIS Y SISTEMA</p>
                 <a href="#" class="nav-item" data-view="view-reportes">
-                    <i class="fa-solid fa-chart-column"></i> Reportes (D / S / M / A)
+                    <i class="fa-solid fa-chart-column" aria-hidden="true"></i> Reportes (D / S / M / A)
                 </a>
                 <a href="#" class="nav-item" data-view="view-bd">
-                    <i class="fa-solid fa-database"></i> Base de Datos SQL Server
+                    <i class="fa-solid fa-database" aria-hidden="true"></i> Base de Datos SQL Server
                 </a>
             </nav>
 
             <div class="sidebar-footer">
                 <a href="../index.html" id="btnVolverWeb" class="btn-return-web secondary">
-                    <i class="fa-solid fa-globe"></i> Volver a la Página Web
+                    <i class="fa-solid fa-globe" aria-hidden="true"></i> Volver a la Página Web
                 </a>
                 <button type="button" onclick="logoutUser()" class="btn-return-web">
-                    <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Cerrar Sesión
                 </button>
             </div>
         </aside>
@@ -72,7 +75,7 @@
             <header class="topbar">
                 <div class="topbar-left">
                     <button class="hamburger-btn" id="openSidebar" aria-label="Abrir menú">
-                        <i class="fa-solid fa-bars"></i>
+                        <i class="fa-solid fa-bars" aria-hidden="true"></i>
                     </button>
                     <nav class="top-links">
                         <a href="#" class="pill-active" data-view-link="view-inicio">INICIO</a>
@@ -82,17 +85,17 @@
                 </div>
 
                 <div class="topbar-center">
-                    <span class="mobile-brand"><img src="img/LogoMarron.png" alt="Ginger Milk Natural Care"></span>
+                    <span class="mobile-brand"><img src="img/LogoMarron.webp" alt="Ginger Milk Natural Care" width="1200" height="1200" srcset="img/LogoMarron-480.webp 480w, img/LogoMarron-960.webp 960w" sizes="300px" decoding="async" loading="lazy"></span>
                 </div>
 
                 <div class="topbar-right">
                     <a href="#" class="top-link-secondary" data-view-link="view-reportes">REPORTES</a>
                     <div class="top-icons">
                         <button type="button" class="icon-action-btn" onclick="openUserModal()" title="Agregar Nueva Cuenta">
-                            <i class="fa-solid fa-user-plus"></i> Agregar Cuenta
+                            <i class="fa-solid fa-user-plus" aria-hidden="true"></i> Agregar Cuenta
                         </button>
                         <button type="button" class="icon-action-btn" onclick="openCartModal()" title="Ver Carrito / Pedido Rápido">
-                            <i class="fa-solid fa-bag-shopping"></i>
+                            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
                             <span class="cart-badge" id="cartCountBadge">0</span>
                         </button>
                     </div>
@@ -100,40 +103,41 @@
             </header>
 
             <div id="view-inicio" class="view-section active-view">
+                <h2 class="visually-hidden">Productos destacados</h2>
                 <section class="hero-card">
                     <div class="hero-carousel">
                         <div class="carousel-track" id="carouselTrack">
                             <div class="carousel-slide active">
-                                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80" alt="Leave-in GingerMilk">
+                                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80" alt="Leave-in GingerMilk" decoding="async" loading="lazy" width="800" height="450" srcset="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=80 400w, https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80 800w" sizes="800px">
                                 <div class="carousel-caption">
                                     <span class="badge-top">TOP #1 MÁS VENDIDO</span>
-                                    <h4>Leave-in Hidratante</h4>
+                                    <h3>Leave-in Hidratante</h3>
                                     <p>1,450 unidades vendidas · Compra cada 21 días</p>
                                 </div>
                             </div>
                             <div class="carousel-slide">
-                                <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80" alt="Mascarilla Hidratante">
+                                <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80" alt="Mascarilla Hidratante" decoding="async" loading="lazy" width="800" height="450" srcset="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=400&q=80 400w, https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80 800w" sizes="800px">
                                 <div class="carousel-caption">
                                     <span class="badge-top">TOP #2 MÁS VENDIDO</span>
-                                    <h4>Mascarilla Nutritiva</h4>
+                                    <h3>Mascarilla Nutritiva</h3>
                                     <p>1,120 unidades vendidas · Compra cada 30 días</p>
                                 </div>
                             </div>
                             <div class="carousel-slide">
-                                <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80" alt="Agua Lamelar">
+                                <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80" alt="Agua Lamelar" decoding="async" loading="lazy" width="800" height="450" srcset="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=80 400w, https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80 800w" sizes="800px">
                                 <div class="carousel-caption">
                                     <span class="badge-top">TOP #3 MÁS VENDIDO</span>
-                                    <h4>Agua Lamelar Brillo</h4>
+                                    <h3>Agua Lamelar Brillo</h3>
                                     <p>980 unidades vendidas · Compra cada 15 días</p>
                                 </div>
                             </div>
                         </div>
-                        <button class="carousel-btn prev" id="prevSlide"><i class="fa-solid fa-chevron-left"></i></button>
-                        <button class="carousel-btn next" id="nextSlide"><i class="fa-solid fa-chevron-right"></i></button>
+                        <button class="carousel-btn prev" id="prevSlide" aria-label="Ver producto anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                        <button class="carousel-btn next" id="nextSlide" aria-label="Ver producto siguiente"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
                     </div>
 
                     <div class="hero-welcome">
-                        <h2 class="serif-title"><img src="img/LogoMarron.png" alt="Ginger Milk Natural Care"></h2>
+                        <h2 class="serif-title"><img src="img/LogoMarron.webp" alt="Ginger Milk Natural Care" width="1200" height="1200" srcset="img/LogoMarron-480.webp 480w, img/LogoMarron-960.webp 960w" sizes="300px" decoding="async" loading="lazy"></h2>
                         <span class="serif-sub">NATURAL CARE</span>
                         <h3 class="welcome-user" id="welcomeAdminName">Bienvenido/a</h3>
                         <p class="internal-label">PANEL INTERNO ADMINISTRATIVO</p>
@@ -146,7 +150,7 @@
                         <h3>Ventas del mes</h3>
                         <p class="big-metric">RD$ 2,840,000</p>
                         <button class="btn-pill" onclick="openDetailModal('Ventas del Mes', 'Ingresos brutos: RD$ 2,840,000<br>Pedidos completados: 642<br>Ticket promedio: RD$ 4,423<br>Crecimiento: +14.8%')">
-                            DETALLE <i class="fa-solid fa-chevron-right"></i>
+                            DETALLE <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                         </button>
                     </article>
 
@@ -154,11 +158,11 @@
                         <h3>Control de inventario</h3>
                         <p class="sub-label">Alertas de stock bajo</p>
                         <div class="alert-badges">
-                            <span class="badge-warning"><i class="fa-solid fa-triangle-exclamation"></i> Suero capilar (8 unds)</span>
-                            <span class="badge-danger"><i class="fa-solid fa-triangle-exclamation"></i> Aceite de coco (4 unds)</span>
+                            <span class="badge-warning"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Suero capilar (8 unds)</span>
+                            <span class="badge-danger"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Aceite de coco (4 unds)</span>
                         </div>
                         <button class="btn-pill" onclick="switchView('view-inventario')">
-                            DETALLE <i class="fa-solid fa-chevron-right"></i>
+                            DETALLE <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                         </button>
                     </article>
 
@@ -175,7 +179,7 @@
                             </div>
                         </div>
                         <button class="btn-pill" onclick="switchView('view-pedidos')">
-                            DETALLE <i class="fa-solid fa-chevron-right"></i>
+                            DETALLE <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                         </button>
                     </article>
                 </section>
@@ -186,21 +190,21 @@
                             <h3>Productos estrella</h3>
                             <ul class="star-products-list">
                                 <li>
-                                    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=100&q=80" alt="Leave-in">
+                                    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=100&q=80" alt="Leave-in" decoding="async" loading="lazy" width="100" height="100" srcset="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=50&q=80 50w, https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=100&q=80 100w" sizes="100px">
                                     <div>
                                         <strong>Leave-in</strong>
                                         <span>RD$ 850 · Frecuencia: <strong>Cada 21 días</strong></span>
                                     </div>
                                 </li>
                                 <li>
-                                    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=100&q=80" alt="Mascarilla">
+                                    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=100&q=80" alt="Mascarilla" decoding="async" loading="lazy" width="100" height="100" srcset="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=50&q=80 50w, https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=100&q=80 100w" sizes="100px">
                                     <div>
                                         <strong>Mascarilla Hidratante</strong>
                                         <span>RD$ 1,200 · Frecuencia: <strong>Cada 30 días</strong></span>
                                     </div>
                                 </li>
                                 <li>
-                                    <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=100&q=80" alt="Agua lamelar">
+                                    <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=100&q=80" alt="Agua lamelar" decoding="async" loading="lazy" width="100" height="100" srcset="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=50&q=80 50w, https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=100&q=80 100w" sizes="100px">
                                     <div>
                                         <strong>Agua lamelar</strong>
                                         <span>RD$ 950 · Frecuencia: <strong>Cada 15 días</strong></span>
@@ -213,7 +217,7 @@
                     <article class="card card-brown-chart">
                         <h3>Resumen financiero</h3>
                         <button class="btn-pill light" onclick="openDetailModal('Resumen Financiero', 'Ingresos Totales: RD$ 2,840,000<br>Costos Operativos: RD$ 1,120,000<br>Margen Neto: RD$ 1,720,000 (60.5%)')">
-                            DETALLE <i class="fa-solid fa-chevron-right"></i>
+                            DETALLE <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                         </button>
                         <div class="mini-bars">
                             <div class="bar" style="height: 35%;"><span>Sem 1</span></div>
@@ -230,7 +234,7 @@
                             <div class="flex-between">
                                 <span class="stat-green">18</span>
                                 <button class="btn-pill" onclick="openDetailModal('Atención al Cliente (18 Consultas)', '• 10 consultas sobre envíos.<br>• 5 consultas sobre productos capilares.<br>• 3 cambios de dirección.')">
-                                    DETALLE <i class="fa-solid fa-chevron-right"></i>
+                                    DETALLE <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </article>
@@ -241,7 +245,7 @@
                             <div class="flex-between">
                                 <span class="muted-text">No hay avisos por el momento</span>
                                 <button class="btn-pill" onclick="openDetailModal('Comunicación Interna', 'Sin avisos urgentes pendientes en este turno.')">
-                                    DETALLE <i class="fa-solid fa-chevron-right"></i>
+                                    DETALLE <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </article>
@@ -253,7 +257,7 @@
                         <h3>Usuarios y permisos</h3>
                         <p class="sub-label">Gestión de administradores, clientes y roles del sistema.</p>
                         <button class="btn-pill" onclick="switchView('view-usuarios')">
-                            GESTIONAR <i class="fa-solid fa-chevron-right"></i>
+                            GESTIONAR <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                         </button>
                     </article>
 
@@ -262,7 +266,7 @@
                             <h3>Base de datos</h3>
                             <p id="dbBannerStatus">SQL Server · Listo para sincronizar vía API</p>
                             <button class="btn-pill light" onclick="switchView('view-bd')">
-                                GESTIONAR <i class="fa-solid fa-chevron-right"></i>
+                                GESTIONAR <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                             </button>
                         </div>
                     </article>
@@ -276,6 +280,8 @@
                             <h2 class="section-title">Gestión de Pedidos</h2>
                             <p class="sub-label">Órdenes registradas y actualización de estados</p>
                         </div>
+                        <!-- CORRECCION: etiqueta explícita para el filtro de pedidos. -->
+                        <label class="visually-hidden" for="filterOrderStatus">Filtrar pedidos por estado</label>
                         <select id="filterOrderStatus" class="form-control-sm">
                             <option value="Todos">Todos los estados</option>
                             <option value="Pendiente">Pendiente</option>
@@ -310,7 +316,7 @@
                             <p class="sub-label">Crear, leer, actualizar y eliminar productos vía API / SQL Server</p>
                         </div>
                         <button class="btn-pill" onclick="openProductModal()">
-                            <i class="fa-solid fa-plus"></i> Nuevo Producto
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i> Nuevo Producto
                         </button>
                     </div>
                     <div class="table-responsive">
@@ -342,19 +348,19 @@
                     <div class="reports-grid">
                         <div class="report-box">
                             <span class="report-freq-tag">TOP #1 · Frecuencia: Cada 21 días</span>
-                            <h4>Leave-in Hidratante</h4>
+                            <h3>Leave-in Hidratante</h3>
                             <p class="sub-label" style="margin-top:8px;"><strong>Ventas mensuales:</strong> 1,450 unidades</p>
                             <p class="sub-label"><strong>Recurrencia:</strong> Muy Alta (recompra cada 3 semanas).</p>
                         </div>
                         <div class="report-box">
                             <span class="report-freq-tag">TOP #2 · Frecuencia: Cada 30 días</span>
-                            <h4>Mascarilla Hidratante</h4>
+                            <h3>Mascarilla Hidratante</h3>
                             <p class="sub-label" style="margin-top:8px;"><strong>Ventas mensuales:</strong> 1,120 unidades</p>
                             <p class="sub-label"><strong>Recurrencia:</strong> Alta (recompra mensual).</p>
                         </div>
                         <div class="report-box">
                             <span class="report-freq-tag">TOP #3 · Frecuencia: Cada 15 días</span>
-                            <h4>Agua Lamelar Brillo</h4>
+                            <h3>Agua Lamelar Brillo</h3>
                             <p class="sub-label" style="margin-top:8px;"><strong>Ventas mensuales:</strong> 980 unidades</p>
                             <p class="sub-label"><strong>Recurrencia:</strong> Muy Alta (recompra quincenal).</p>
                         </div>
@@ -388,7 +394,7 @@
                             <p class="sub-label">Crear, actualizar y eliminar cuentas (@gmail.com)</p>
                         </div>
                         <button class="btn-pill" onclick="openUserModal()">
-                            <i class="fa-solid fa-user-plus"></i> Agregar Cuenta
+                            <i class="fa-solid fa-user-plus" aria-hidden="true"></i> Agregar Cuenta
                         </button>
                     </div>
                     <div class="table-responsive">
@@ -419,22 +425,23 @@
                     </div>
 
                     <div class="db-config-grid">
+                        <!-- CORRECCION: asociar los rótulos visibles a cada campo de configuración. -->
                         <form id="dbConfigForm" class="modal-form">
-                            <label>Instancia / Servidor SQL Server</label>
+                            <label for="dbHost">Instancia / Servidor SQL Server</label>
                             <input type="text" id="dbHost" value="localhost\SQLEXPRESS" required>
-                            <label>Nombre de tu Base de Datos Original</label>
+                            <label for="dbName">Nombre de tu Base de Datos Original</label>
                             <input type="text" id="dbName" value="gingermilk_db" required>
-                            <label>Usuario SQL Server (Vacío para Windows Auth)</label>
+                            <label for="dbUser">Usuario SQL Server (Vacío para Windows Auth)</label>
                             <input type="text" id="dbUser" placeholder="Opcional">
-                            <label>Contraseña SQL Server</label>
+                            <label for="dbPass">Contraseña SQL Server</label>
                             <input type="password" id="dbPass">
                             <button type="submit" class="btn-pill">
-                                <i class="fa-solid fa-plug"></i> Guardar y Probar Conexión SQL Server
+                                <i class="fa-solid fa-plug" aria-hidden="true"></i> Guardar y Probar Conexión SQL Server
                             </button>
                         </form>
 
                         <div class="report-box">
-                            <h4><i class="fa-solid fa-circle-info"></i> Endpoints API Incluidos</h4>
+                            <h3><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Endpoints API Incluidos</h3>
                             <p class="sub-label" style="margin-top:8px;">
                                 • <code>api/dashboard_resumen.php</code><br>
                                 • <code>api/inventario.php</code><br>
@@ -454,7 +461,7 @@
         <div class="modal-box">
             <div class="modal-header">
                 <h4 id="detailModalTitle">Detalle</h4>
-                <button class="close-modal" onclick="closeModal('detailModal')">&times;</button>
+                <button class="close-modal" onclick="closeModal('detailModal')" aria-label="Cerrar ventana">&times;</button>
             </div>
             <div class="modal-body" id="detailModalBody"></div>
         </div>
@@ -463,8 +470,8 @@
     <div class="modal" id="cartModal">
         <div class="modal-box">
             <div class="modal-header">
-                <h4><i class="fa-solid fa-bag-shopping"></i> Carrito de Compras</h4>
-                <button class="close-modal" onclick="closeModal('cartModal')">&times;</button>
+                <h4><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Carrito de Compras</h4>
+                <button class="close-modal" onclick="closeModal('cartModal')" aria-label="Cerrar ventana">&times;</button>
             </div>
             <div id="cartItemsContainer"></div>
             <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-soft);">
@@ -473,7 +480,7 @@
                     <strong id="cartTotalAmount">RD$ 0</strong>
                 </div>
                 <button type="button" class="btn-pill full-width" onclick="checkoutCart()">
-                    <i class="fa-solid fa-check"></i> Confirmar y Registrar Pedido
+                    <i class="fa-solid fa-check" aria-hidden="true"></i> Confirmar y Registrar Pedido
                 </button>
             </div>
         </div>
@@ -483,22 +490,23 @@
         <div class="modal-box">
             <div class="modal-header">
                 <h4 id="productModalTitle">Nuevo Producto</h4>
-                <button class="close-modal" onclick="closeModal('productModal')">&times;</button>
+                <button class="close-modal" onclick="closeModal('productModal')" aria-label="Cerrar ventana">&times;</button>
             </div>
+            <!-- CORRECCION: vincular los rótulos del producto con sus campos. -->
             <form id="productForm" class="modal-form">
                 <input type="hidden" id="prodId">
-                <label>Nombre del Producto</label>
+                <label for="prodName">Nombre del Producto</label>
                 <input type="text" id="prodName" required placeholder="Nombre del producto">
-                <label>Categoría</label>
+                <label for="prodCategory">Categoría</label>
                 <select id="prodCategory">
                     <option value="Hidratación">Hidratación</option>
                     <option value="Tratamiento">Tratamiento</option>
                     <option value="Aceites">Aceites</option>
                     <option value="Limpieza">Limpieza</option>
                 </select>
-                <label>Precio (RD$)</label>
+                <label for="prodPrice">Precio (RD$)</label>
                 <input type="number" id="prodPrice" required min="1">
-                <label>Cantidad en Stock</label>
+                <label for="prodStock">Cantidad en Stock</label>
                 <input type="number" id="prodStock" required min="0">
                 <button type="submit" class="btn-pill full-width">Guardar Producto</button>
             </form>
@@ -509,29 +517,30 @@
         <div class="modal-box">
             <div class="modal-header">
                 <h4 id="userModalTitle">Agregar Nueva Cuenta</h4>
-                <button class="close-modal" onclick="closeModal('userModal')">&times;</button>
+                <button class="close-modal" onclick="closeModal('userModal')" aria-label="Cerrar ventana">&times;</button>
             </div>
+            <!-- CORRECCION: vincular los rótulos de usuario con sus campos. -->
             <form id="userForm" class="modal-form" autocomplete="off">
                 <input type="hidden" id="userId">
-                <label>Nombre de Usuario</label>
+                <label for="userName">Nombre de Usuario</label>
                 <input type="text" id="userName" required placeholder="Ingresa el nombre de usuario">
-                <label>Correo Electrónico (@gmail.com)</label>
+                <label for="userEmail">Correo Electrónico (@gmail.com)</label>
                 <input type="email" id="userEmail" required pattern="^[a-zA-Z0-9._%+-]+@gmail\.com$" title="Debe ser un correo @gmail.com" placeholder="ejemplo@gmail.com">
-                <label>Contraseña de Acceso</label>
+                <label for="userPass">Contraseña de Acceso</label>
                 <input type="password" id="userPass" required minlength="4" placeholder="Crea una contraseña">
-                <label>Tipo de Cuenta / Rol</label>
+                <label for="userRole">Tipo de Cuenta / Rol</label>
                 <select id="userRole">
                     <option value="Administrador">Administrador (Panel Interno)</option>
                     <option value="Cliente">Cliente (Panel de Clientes)</option>
                     <option value="Gestor de Inventario">Gestor de Inventario</option>
                 </select>
-                <label>Permisos Asignados</label>
+                <label for="userPermissions">Permisos Asignados</label>
                 <input type="text" id="userPermissions" required placeholder="Ej. Acceso completo o Consulta">
                 <button type="submit" class="btn-pill full-width">Guardar Cuenta</button>
             </form>
         </div>
     </div>
 
-    <script src="js/dashboard-auth.js"></script>
+    <script defer src="js/dashboard-auth.min.js"></script>
 </body>
 </html>

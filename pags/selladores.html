@@ -2,20 +2,22 @@
 <html lang="es">
 
 <head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Shampoo de Ginger Milk Natural Care: descubre productos naturales para el cuidado y bienestar del cabello.">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="Shampoo — Ginger Milk">
   <meta property="og:description" content="Shampoo de Ginger Milk Natural Care: descubre productos naturales para el cuidado y bienestar del cabello.">
-  <meta property="og:image" content="/img/LogoMarron.png">
+  <meta property="og:image" content="/img/LogoMarron.webp">
   <meta property="og:url" content="/pags/selladores.html">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Shampoo — Ginger Milk</title>
-  <link rel="icon" type="image/png" href="../img/logo2.png">
-  <link rel="stylesheet" href="../css/style.css" />
-  <link rel="stylesheet" href="../css/productos.css" />
-  <link rel="stylesheet" href="../css/carrito.css" />
+  <link rel="icon" type="image/png" href="../img/logo2.webp">
+  <link rel="stylesheet" href="../css/style.min.css" />
+  <link rel="stylesheet" href="../css/productos.min.css" />
+  <link rel="stylesheet" href="../css/carrito.min.css" />
 
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -23,30 +25,33 @@
 <body>
 
   <!-- ── NAVBAR ── -->
-  <nav class="navbar">
+  <!-- CORRECCI?N: agrupar la navegacion dentro del encabezado semantico. -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navegación principal">
     <div class="nav-left">
-      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuDrawer">
         <span></span><span></span><span></span>
       </button>
     </div>
-    <a class="nav-center" href="../index.html">
-      <img src="../img/LogoMarron.png" alt="Logo" class="logo-img">
+    <a class="nav-center" href="../index.html" aria-label="Ir al inicio de Ginger Milk">
+      <!-- CORRECCIÓN: imágenes responsivas con dimensiones y carga diferida -->
+    <img src="../img/LogoMarron.webp" alt="Ginger Milk Natural Care" class="logo-img" decoding="async" loading="eager" width="1200" height="1200" srcset="../img/LogoMarron-480.webp 480w, ../img/LogoMarron-960.webp 960w" sizes="300px">
     </a>
     <div class="nav-right">
-      <button class="icon-btn" id="searchBtn" aria-label="Buscar">
-        <svg viewBox="0 0 24 24">
+      <button class="icon-btn" id="searchBtn" aria-label="Buscar" aria-expanded="false" aria-controls="searchOverlay">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="7" />
           <line x1="16.5" y1="16.5" x2="22" y2="22" />
         </svg>
       </button>
       <button class="icon-btn" aria-label="Mi cuenta">
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <circle cx="12" cy="8" r="4" />
           <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
         </svg>
       </button>
-      <button class="icon-btn" id="cartBtn" aria-label="Carrito">
-        <svg viewBox="0 0 24 24">
+      <button class="icon-btn" id="cartBtn" aria-label="Carrito" aria-expanded="false" aria-controls="cartDrawer">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
           <line x1="3" y1="6" x2="21" y2="6" />
           <path d="M16 10a4 4 0 01-8 0" />
@@ -55,17 +60,20 @@
       </button>
     </div>
   </nav>
+  </header>
 
   <!-- ── SEARCH OVERLAY ── -->
-  <div class="search-overlay" id="searchOverlay">
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true" inert>
     <div class="search-panel">
       <div class="search-header">
         <span class="search-label">BÚSQUEDA</span>
-        <button class="search-close" id="searchClose">✕</button>
+        <button class="search-close" id="searchClose" aria-label="Cerrar búsqueda">✕</button>
       </div>
       <div class="search-input-wrap">
+        <!-- CORRECCI?N: asociar el campo de b?squeda con una etiqueta expl?cita. -->
+        <label class="visually-hidden" for="searchInput">Buscar productos</label>
         <input class="search-input" id="searchInput" type="text" placeholder="¿Qué estás buscando?">
-        <svg viewBox="0 0 24 24" class="search-icon-input">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="search-icon-input">
           <circle cx="11" cy="11" r="7" />
           <line x1="16.5" y1="16.5" x2="22" y2="22" />
         </svg>
@@ -79,12 +87,12 @@
   </div>
 
   <!-- ── CARRITO DRAWER ── -->
-  <div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer" id="cartDrawer" aria-hidden="true" inert>
     <div class="cart-backdrop" id="cartBackdrop"></div>
     <div class="cart-panel">
       <div class="cart-header">
         <span class="cart-titulo">CARRITO (<span id="cartCount">0</span> ITEMS)</span>
-        <button class="cart-close" id="cartClose">✕</button>
+        <button class="cart-close" id="cartClose" aria-label="Cerrar carrito">✕</button>
       </div>
       <div class="cart-items" id="cartItems">
         <p class="cart-vacio">Tu carrito está vacío.</p>
@@ -100,21 +108,21 @@
   </div>
 
   <!-- ── MENU DRAWER ── -->
-  <div class="menu-drawer" id="menuDrawer">
+  <div class="menu-drawer" id="menuDrawer" aria-hidden="true" inert>
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
     <div class="drawer-panel">
       <div class="drawer-header">
-        <button class="drawer-close" id="drawerClose">✕</button>
+        <button class="drawer-close" id="drawerClose" aria-label="Cerrar menú">✕</button>
       </div>
       <a class="drawer-nav-item" href="../pags/index.html">Inicio</a>
       <div class="drawer-item-wrap">
-        <button class="drawer-nav-item drawer-toggle" data-target="submenu-productos">
+        <button class="drawer-nav-item drawer-toggle" data-target="submenu-productos" aria-expanded="false" aria-controls="submenu-productos">
           Productos
-          <svg class="drawer-chevron" viewBox="0 0 10 10">
+          <svg aria-hidden="true" focusable="false" class="drawer-chevron" viewBox="0 0 10 10">
             <polyline points="3,2 7,5 3,8" />
           </svg>
         </button>
-        <div class="drawer-submenu" id="submenu-productos">
+        <div class="drawer-submenu" id="submenu-productos" aria-hidden="true" inert>
           <a class="drawer-sub-item" href="../pags/productos.html">Todos los productos</a>
           <a class="drawer-sub-item" href="../pags/kits.html">Kits</a>
           <a class="drawer-sub-item" href="../pags/shampoo.html">Shampoo</a>
@@ -125,13 +133,13 @@
         </div>
       </div>
       <div class="drawer-item-wrap">
-        <button class="drawer-nav-item drawer-toggle" data-target="submenu-metas">
+        <button class="drawer-nav-item drawer-toggle" data-target="submenu-metas" aria-expanded="false" aria-controls="submenu-metas">
           Metas Capilares
-          <svg class="drawer-chevron" viewBox="0 0 10 10">
+          <svg aria-hidden="true" focusable="false" class="drawer-chevron" viewBox="0 0 10 10">
             <polyline points="3,2 7,5 3,8" />
           </svg>
         </button>
-        <div class="drawer-submenu" id="submenu-metas">
+        <div class="drawer-submenu" id="submenu-metas" aria-hidden="true" inert>
           <a class="drawer-sub-item" href="../pags/crecimiento.html">Crecimiento</a>
           <a class="drawer-sub-item" href="../pags/fortalecimiento.html">Fortalecimiento del Pelo</a>
           <a class="drawer-sub-item" href="../pags/fuerafrizz.html">Fuera Frizz</a>
@@ -155,8 +163,8 @@
       <h1 class="productos-hero-title">El sello de perfección que tu cabello merece.</h1>
       <p class="productos-hero-desc">Fórmulas protectoras diseñadas para suavizar, desenredar y blindar tu melena contra
         el daño diario.</p>
-      <a href="#selladores-inicio" class="productos-hero-arrow">
-        <svg viewBox="0 0 24 24" fill="none">
+      <a href="#selladores-inicio" class="productos-hero-arrow" aria-label="Ver los productos">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
           <path d="M12 5 L12 19 M6 13 L12 19 L18 13" stroke="#fff" stroke-width="1.8" stroke-linecap="round"
             stroke-linejoin="round" />
         </svg>
@@ -170,7 +178,7 @@
   <main class="productos-page">
 
     <div class="productos-header">
-      <h1 class="productos-page-title">Selladores</h1>
+      <h2 class="productos-page-title">Selladores</h1>
       <p class="productos-count" id="productosCount">0 productos</p>
     </div>
 
@@ -187,26 +195,27 @@
 
       <div class="producto-card" data-precio="800">
         <div class="producto-img-wrap">
-          <img src="../img/leave-inbebold.png" class="producto-img producto-img--principal">
-          <img src="../img/leave-inbebold2.jpeg" class="producto-img producto-img--hover">
+          <img src="../img/leave-inbebold.webp" class="producto-img producto-img--principal" alt="Vista del producto: Leave-in Be Bold" decoding="async" loading="eager" fetchpriority="high" width="957" height="1200" srcset="../img/leave-inbebold-480.webp 480w" sizes="(max-width: 600px) 45vw, 220px">
+          <img src="../img/leave-inbebold2.webp" class="producto-img producto-img--hover" alt="" decoding="async" loading="lazy" width="960" height="1200" srcset="../img/leave-inbebold2-480.webp 480w" sizes="(max-width: 600px) 45vw, 220px">
         </div>
         <p class="producto-nombre">Leave-In Reparador Intensivo | BE BOLD | 8.5 OZ / 250 ML</p>
         <p class="producto-precio">RD$800</p>
 
-        <a href="../subpags/leaveinbebold.html" class="enlace-fantasma"></a>
+            <!-- CORRECCI?N: los enlaces de tarjetas identifican el nombre del destino. -->
+<a href="../subpags/leaveinbebold.html" class="enlace-fantasma" aria-label="Ver detalles de Leave-In Be Bold"></a>
 
         <button class="btn-carrito">Agregar al carrito</button>
       </div>
 
       <div class="producto-card" data-precio="500">
         <div class="producto-img-wrap">
-          <img src="../img/leave-inbeyourself.png" class="producto-img producto-img--principal">
-          <img src="../img/leave-inbeyourself2.jpeg" class="producto-img producto-img--hover">
+          <img src="../img/leave-inbeyourself.webp" class="producto-img producto-img--principal" alt="Vista del producto: Leave-in Be Yourself" decoding="async" loading="lazy" width="922" height="1152" srcset="../img/leave-inbeyourself-480.webp 480w" sizes="(max-width: 600px) 45vw, 220px">
+          <img src="../img/leave-inbeyourself2.webp" class="producto-img producto-img--hover" alt="" decoding="async" loading="lazy" width="960" height="1200" srcset="../img/leave-inbeyourself2-480.webp 480w" sizes="(max-width: 600px) 45vw, 220px">
         </div>
         <p class="producto-nombre">Leave-in | Para Pelo Rizados y Crespos | BE YOURSELF | 8.5 OZ / 250 ML</p>
         <p class="producto-precio">RD$500</p>
 
-        <a href="../subpags/leaveinbeyourself.html" class="enlace-fantasma"></a>
+        <a href="../subpags/leaveinbeyourself.html" class="enlace-fantasma" aria-label="Ver detalles de Leave-In Be Yourself"></a>
 
 
         <button class="btn-carrito">Agregar al carrito</button>
@@ -214,26 +223,26 @@
 
       <div class="producto-card" data-precio="800">
         <div class="producto-img-wrap">
-          <img src="../img/conditionerbehones.png" class="producto-img producto-img--principal">
-          <img src="../img/conditionerbehonest2.jpeg" class="producto-img producto-img--hover">
+          <img src="../img/conditionerbehones.webp" class="producto-img producto-img--principal" alt="Vista del producto: Acondicionador Be Honest" decoding="async" loading="lazy" width="905" height="1200" srcset="../img/conditionerbehones-480.webp 480w" sizes="(max-width: 600px) 45vw, 220px">
+          <img src="../img/conditionerbehonest2.webp" class="producto-img producto-img--hover" alt="" decoding="async" loading="lazy" width="960" height="1200" srcset="../img/conditionerbehonest2-480.webp 480w" sizes="(max-width: 600px) 45vw, 220px">
         </div>
         <p class="producto-nombre">Acondicionador | Pelo con tendencia grasa | BE HONEST | 16 OZ / 473 ML</p>
         <p class="producto-precio">RD$800</p>
 
-        <a href="../subpags/conditionerbehonest.html" class="enlace-fantasma"></a>
+        <a href="../subpags/conditionerbehonest.html" class="enlace-fantasma" aria-label="Ver detalles de Acondicionador Be Honest"></a>
 
         <button class="btn-carrito">Agregar al carrito</button>
       </div>
 
       <div class="producto-card" data-precio="650">
         <div class="producto-img-wrap">
-          <img src="../img/conditionersinaclaradobehonest.jpeg" class="producto-img producto-img--principal">
-          <img src="../img/conditionersinaclaradobebold2.jpeg" class="producto-img producto-img--hover">
+          <img src="../img/conditionersinaclaradobehonest.webp" class="producto-img producto-img--principal" alt="Vista del producto: Acondicionador sin Aclarado Be Honest" decoding="async" loading="lazy" width="960" height="1200" srcset="../img/conditionersinaclaradobehonest-480.webp 480w" sizes="(max-width: 600px) 45vw, 220px">
+          <img src="../img/conditionersinaclaradobebold2.webp" class="producto-img producto-img--hover" alt="" decoding="async" loading="lazy" width="960" height="1200" srcset="../img/conditionersinaclaradobebold2-480.webp 480w" sizes="(max-width: 600px) 45vw, 220px">
         </div>
         <p class="producto-nombre">Leave-In sin enjuague | Pelo con tendencia grasa | BE HONEST | 8.5OZ / 280ml</p>
         <p class="producto-precio">RD$650</p>
 
-        <a href="../subpags/leaveinbehonest.html" class="enlace-fantasma"></a>
+        <a href="../subpags/leaveinbehonest.html" class="enlace-fantasma" aria-label="Ver detalles de Leave-In Be Honest"></a>
 
         <button class="btn-carrito">Agregar al carrito</button>
       </div>
@@ -249,12 +258,12 @@
 
       <!-- Logo -->
       <div class="footer-logo-wrap">
-        <img src="../img/LogoMarron.png" alt="Ginger Milk" class="footer-logo">
+        <img src="../img/LogoMarron.webp" alt="Ginger Milk" class="footer-logo" decoding="async" loading="eager" width="1200" height="1200" srcset="../img/LogoMarron-480.webp 480w, ../img/LogoMarron-960.webp 960w" sizes="300px">
       </div>
 
       <!-- Acceso rápido -->
       <div class="footer-col">
-        <h4 class="footer-col-title">Acceso rápido</h4>
+        <h2 class="footer-col-title">Acceso rápido</h2>
         <a href="../pags/index.html" class="footer-link">Inicio</a>
         <a href="../pags/productos.html" class="footer-link">Productos</a>
         <a href="../pags/crecimiento.html" class="footer-link">Metas capilares</a>
@@ -264,7 +273,7 @@
 
       <!-- Apoyo -->
       <div class="footer-col">
-        <h4 class="footer-col-title">Apoyo</h4>
+        <h2 class="footer-col-title">Apoyo</h2>
         <a href="#" class="footer-link">Política de privacidad</a>
         <a href="#" class="footer-link">Términos y condiciones</a>
         <a href="#" class="footer-link">Política de devoluciones y reembolsos</a>
@@ -277,8 +286,8 @@
     </div>
 
   </footer>
-  <script src="../js/script.js"></script>
-  <script src="../js/productos.js"></script>
+  <script defer src="../js/script.min.js"></script>
+  <script defer src="../js/productos.min.js"></script>
 
 </body>
 

@@ -213,7 +213,7 @@ function renderCartModal() {
                 </div>
                 <div>
                     <strong>RD$ ${subtotal.toLocaleString()}</strong>
-                    <button class="action-btn btn-delete" onclick="removeFromCart(${item.id})" style="margin-left:8px;"><i class="fa-solid fa-trash"></i></button>
+                    <button class="action-btn btn-delete" aria-label="Eliminar ${item.name} del carrito" onclick="removeFromCart(${item.id})" style="margin-left:8px;"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
                 </div>
             </div>
         `;
@@ -304,9 +304,9 @@ function renderInventory() {
                 <td>RD$ ${Number(p.price).toLocaleString()}</td>
                 <td>${p.stock} unds</td>
                 <td>
-                    <button class="action-btn btn-edit" onclick="addToCart(${p.id})" title="Añadir al Carrito"><i class="fa-solid fa-cart-plus"></i></button>
-                    <button class="action-btn btn-edit" onclick="editProduct(${p.id})" title="Actualizar"><i class="fa-solid fa-pen"></i></button>
-                    <button class="action-btn btn-delete" onclick="deleteProduct(${p.id})" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                    <button class="action-btn btn-edit" onclick="addToCart(${p.id})" title="Añadir al Carrito"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i></button>
+                    <button class="action-btn btn-edit" onclick="editProduct(${p.id})" title="Actualizar"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+                    <button class="action-btn btn-delete" onclick="deleteProduct(${p.id})" title="Eliminar"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
                 </td>
             </tr>
         `;
@@ -386,8 +386,8 @@ function renderUsers() {
                 <td>${u.role === 'admin' ? 'Administrador' : (u.role === 'cliente' ? 'Cliente' : u.role)}</td>
                 <td>${u.permissions || 'Acceso estándar'}</td>
                 <td>
-                    <button class="action-btn btn-edit" onclick="editUser(${index})" title="Editar"><i class="fa-solid fa-pen"></i></button>
-                    <button class="action-btn btn-delete" onclick="deleteUser(${index})" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                    <button class="action-btn btn-edit" onclick="editUser(${index})" title="Editar"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+                    <button class="action-btn btn-delete" onclick="deleteUser(${index})" title="Eliminar"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
                 </td>
             </tr>
         `;
@@ -526,12 +526,13 @@ function renderClientCatalog() {
     products.forEach(p => {
         grid.innerHTML += `
             <div class="product-shop-card">
-                <img src="${p.img || 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80'}" alt="${p.name}">
+                <!-- CORRECCIÓN: las tarjetas del catálogo reservan espacio y cargan imágenes bajo demanda. -->
+                <img src="${p.img || 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80'}" alt="${p.name}" width="500" height="500" decoding="async" loading="lazy">
                 <div class="product-shop-body">
                     <span class="report-freq-tag">${p.category}</span>
-                    <h4>${p.name}</h4>
+                    <h3>${p.name}</h3>
                     <p class="product-price">RD$ ${Number(p.price).toLocaleString()}</p>
-                    <button type="button" class="btn-pill full-width" onclick="addToCart(${p.id})"><i class="fa-solid fa-cart-plus"></i> Agregar al Carrito</button>
+                    <button type="button" class="btn-pill full-width" onclick="addToCart(${p.id})"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Agregar al Carrito</button>
                 </div>
             </div>
         `;

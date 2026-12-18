@@ -25,7 +25,10 @@ document.querySelectorAll('.kit-tab').forEach(btn => {
     const newImg = btn.dataset.img;
     if (newImg) {
       const img = document.getElementById(`${kit}-img`);
-      if (img) img.src = newImg;
+      if (img) {
+        img.removeAttribute('srcset');
+        img.src = newImg;
+      }
     }
   });
 });
@@ -72,6 +75,7 @@ function obtenerTarjetasPorVista() {
 function actualizarCarrusel() {
   const track = document.querySelector('.reseñas-track');
   const tarjetas = document.querySelectorAll('.reseña-tarjeta-foto');
+  if (!track || tarjetas.length === 0) return;
   const tarjetasPorVista = obtenerTarjetasPorVista();
   
   const maxIndice = tarjetas.length - tarjetasPorVista;
@@ -95,6 +99,8 @@ function moverCarrusel(direccion) {
 function crearPuntitos() {
   const contenedor = document.getElementById('indicadores-contenedor');
   const tarjetas = document.querySelectorAll('.reseña-tarjeta-foto');
+  // CORRECCI?N: el carrusel solo se inicializa en páginas que contienen sus elementos.
+  if (!contenedor || tarjetas.length === 0) return;
   const tarjetasPorVista = obtenerTarjetasPorVista();
   const totalPuntitos = tarjetas.length - tarjetasPorVista + 1;
 

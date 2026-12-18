@@ -2,50 +2,55 @@
 <html lang="es">
 
 <head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Shampoo Be Yourself de Ginger Milk Natural Care: descubre productos naturales para el cuidado y bienestar del cabello.">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="Shampoo Be Yourself — Ginger Milk">
   <meta property="og:description" content="Shampoo Be Yourself de Ginger Milk Natural Care: descubre productos naturales para el cuidado y bienestar del cabello.">
-  <meta property="og:image" content="/img/LogoMarron.png">
+  <meta property="og:image" content="/img/LogoMarron.webp">
   <meta property="og:url" content="/subpags/shampoobeyourself.html">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Shampoo Be Yourself — Ginger Milk</title>
-  <link rel="icon" type="image/png" href="../img/logo2.png">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/subpag.css">
-  <link rel="stylesheet" href="../css/kits.css">
-  <link rel="stylesheet" href="../css/carrito.css">
+  <link rel="icon" type="image/png" href="../img/logo2.webp">
+  <link rel="stylesheet" href="../css/style.min.css">
+  <link rel="stylesheet" href="../css/subpag.min.css">
+  <link rel="stylesheet" href="../css/kits.min.css">
+  <link rel="stylesheet" href="../css/carrito.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-  <nav class="navbar">
+  <!-- CORRECCI?N: agrupar la navegacion dentro del encabezado semantico. -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navegación principal">
     <div class="nav-left">
-      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuDrawer">
         <span></span><span></span><span></span>
       </button>
     </div>
-    <a class="nav-center" href="../index.html">
-      <img src="../img/LogoMarron.png" alt="Logo" class="logo-img">
+    <a class="nav-center" href="../index.html" aria-label="Ir al inicio de Ginger Milk">
+      <!-- CORRECCIÓN: imágenes responsivas con dimensiones y carga diferida -->
+    <img src="../img/LogoMarron.webp" alt="Ginger Milk Natural Care" class="logo-img" decoding="async" loading="eager" width="1200" height="1200" srcset="../img/LogoMarron-480.webp 480w, ../img/LogoMarron-960.webp 960w" sizes="300px">
     </a>
     <div class="nav-right">
-      <button class="icon-btn" id="searchBtn" aria-label="Buscar">
-        <svg viewBox="0 0 24 24">
+      <button class="icon-btn" id="searchBtn" aria-label="Buscar" aria-expanded="false" aria-controls="searchOverlay">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="7" />
           <line x1="16.5" y1="16.5" x2="22" y2="22" />
         </svg>
       </button>
       <button class="icon-btn" aria-label="Mi cuenta">
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <circle cx="12" cy="8" r="4" />
           <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
         </svg>
       </button>
-      <button class="icon-btn" id="cartBtn" aria-label="Carrito">
-        <svg viewBox="0 0 24 24">
+      <button class="icon-btn" id="cartBtn" aria-label="Carrito" aria-expanded="false" aria-controls="cartDrawer">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
           <line x1="3" y1="6" x2="21" y2="6" />
           <path d="M16 10a4 4 0 01-8 0" />
@@ -54,16 +59,19 @@
       </button>
     </div>
   </nav>
+  </header>
 
-  <div class="search-overlay" id="searchOverlay">
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true" inert>
     <div class="search-panel">
       <div class="search-header">
         <span class="search-label">BÚSQUEDA</span>
-        <button class="search-close" id="searchClose">✕</button>
+        <button class="search-close" id="searchClose" aria-label="Cerrar búsqueda">✕</button>
       </div>
       <div class="search-input-wrap">
+        <!-- CORRECCI?N: asociar el campo de b?squeda con una etiqueta expl?cita. -->
+        <label class="visually-hidden" for="searchInput">Buscar productos</label>
         <input class="search-input" id="searchInput" type="text" placeholder="¿Qué estás buscando?">
-        <svg viewBox="0 0 24 24" class="search-icon-input">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="search-icon-input">
           <circle cx="11" cy="11" r="7" />
           <line x1="16.5" y1="16.5" x2="22" y2="22" />
         </svg>
@@ -77,12 +85,12 @@
   </div>
 
   <!-- ── CARRITO DRAWER ── -->
-  <div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer" id="cartDrawer" aria-hidden="true" inert>
     <div class="cart-backdrop" id="cartBackdrop"></div>
     <div class="cart-panel">
       <div class="cart-header">
         <span class="cart-titulo">CARRITO (<span id="cartCount">0</span> ITEMS)</span>
-        <button class="cart-close" id="cartClose">✕</button>
+        <button class="cart-close" id="cartClose" aria-label="Cerrar carrito">✕</button>
       </div>
       <div class="cart-items" id="cartItems">
         <p class="cart-vacio">Tu carrito está vacío.</p>
@@ -97,21 +105,21 @@
     </div>
   </div>
 
-  <div class="menu-drawer" id="menuDrawer">
+  <div class="menu-drawer" id="menuDrawer" aria-hidden="true" inert>
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
     <div class="drawer-panel">
       <div class="drawer-header">
-        <button class="drawer-close" id="drawerClose">✕</button>
+        <button class="drawer-close" id="drawerClose" aria-label="Cerrar menú">✕</button>
       </div>
       <a class="drawer-nav-item" href="../pags/index.html">Inicio</a>
       <div class="drawer-item-wrap">
-        <button class="drawer-nav-item drawer-toggle" data-target="submenu-productos">
+        <button class="drawer-nav-item drawer-toggle" data-target="submenu-productos" aria-expanded="false" aria-controls="submenu-productos">
           Productos
-          <svg class="drawer-chevron" viewBox="0 0 10 10">
+          <svg aria-hidden="true" focusable="false" class="drawer-chevron" viewBox="0 0 10 10">
             <polyline points="3,2 7,5 3,8" />
           </svg>
         </button>
-        <div class="drawer-submenu" id="submenu-productos">
+        <div class="drawer-submenu" id="submenu-productos" aria-hidden="true" inert>
           <a class="drawer-sub-item" href="../pags/productos.html">Todos los productos</a>
           <a class="drawer-sub-item" href="../pags/kits.html">Kits</a>
           <a class="drawer-sub-item" href="../pags/shampoo.html">Shampoo</a>
@@ -122,13 +130,13 @@
         </div>
       </div>
       <div class="drawer-item-wrap">
-        <button class="drawer-nav-item drawer-toggle" data-target="submenu-metas">
+        <button class="drawer-nav-item drawer-toggle" data-target="submenu-metas" aria-expanded="false" aria-controls="submenu-metas">
           Metas Capilares
-          <svg class="drawer-chevron" viewBox="0 0 10 10">
+          <svg aria-hidden="true" focusable="false" class="drawer-chevron" viewBox="0 0 10 10">
             <polyline points="3,2 7,5 3,8" />
           </svg>
         </button>
-        <div class="drawer-submenu" id="submenu-metas">
+        <div class="drawer-submenu" id="submenu-metas" aria-hidden="true" inert>
           <a class="drawer-sub-item" href="../pags/crecimiento.html">Crecimiento</a>
           <a class="drawer-sub-item" href="../pags/fortalecimiento.html">Fortalecimiento del Pelo</a>
           <a class="drawer-sub-item" href="../pags/fuerafrizz.html">Fuera Frizz</a>
@@ -149,23 +157,24 @@
     <div class="producto-collage">
 
       <div class="collage-img-principal">
-        <img src="../img/shampoobeyourself2.jpeg" alt="Shampoo Ginger Milk" />
+        <img src="../img/shampoobeyourself2.webp" alt="Shampoo Ginger Milk" decoding="async" loading="eager" fetchpriority="high" width="500" height="750" srcset="../img/shampoobeyourself2-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw" />
       </div>
 
       <div class="collage-img-secundaria-1">
-        <img src="../img/shampoobeyourself.png" alt="Shampoo Ginger Milk detalle" />
+        <img src="../img/shampoobeyourself.webp" alt="Shampoo Ginger Milk detalle" decoding="async" loading="lazy" width="915" height="1200" srcset="../img/shampoobeyourself-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw" />
       </div>
 
       <div class="collage-img-secundaria-2">
-        <img src="../img/desc-sbeyourself2.jpg" alt="Shampoo Ginger Milk uso" />
+        <img src="../img/desc-sbeyourself2.webp" alt="Shampoo Ginger Milk uso" decoding="async" loading="lazy" width="960" height="1200" srcset="../img/desc-sbeyourself2-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw" />
       </div>
 
       <div class="collage-img-secundaria-3">
-        <img src="../img/desc-sbeyourself1.png" alt="Nueva imagen 3" />
+    <!-- CORRECCI?N: describir las vistas adicionales con el nombre del producto. -->
+        <img src="../img/desc-sbeyourself1.webp" alt="Vista adicional de Shampoo Be Yourself" decoding="async" loading="lazy" width="795" height="1200" srcset="../img/desc-sbeyourself1-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw" />
       </div>
 
       <div class="collage-img-secundaria-4">
-        <img src="../img/desc-sbeyourself.png" alt="Nueva imagen 4" />
+        <img src="../img/desc-sbeyourself.webp" alt="Detalle de Shampoo Be Yourself" decoding="async" loading="lazy" width="951" height="1200" srcset="../img/desc-sbeyourself-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw" />
       </div>
 
 
@@ -182,9 +191,11 @@
 
       <div class="purchase-controls">
         <div class="quantity-selector">
-          <button type="button" onclick="updateQuantity(-1)">-</button>
+          <button type="button" onclick="updateQuantity(-1)" aria-label="Disminuir cantidad">-</button>
+          <!-- CORRECCI?N: asociar el selector de unidades con una etiqueta expl?cita. -->
+          <label class="visually-hidden" for="quantity">Cantidad de productos</label>
           <input type="number" id="quantity" value="1" min="1" readonly>
-          <button type="button" onclick="updateQuantity(1)">+</button>
+          <button type="button" onclick="updateQuantity(1)" aria-label="Aumentar cantidad">+</button>
         </div>
 
         <button class="btn btn-secondary">Agregar al Carrito</button>
@@ -228,28 +239,28 @@
 
               <div class="ingredient-card">
                 <div class="ingredient-img-wrapper">
-                  <img src="../img/aceiteneem.jpg" alt="Aceite de jengibre">
+                  <img src="../img/aceiteneem.webp" alt="Aceite de jengibre" decoding="async" loading="lazy" width="1080" height="1080" srcset="../img/aceiteneem-480.webp 480w, ../img/aceiteneem-960.webp 960w" sizes="(max-width: 600px) 100vw, 50vw">
                 </div>
                 <h3>Aceite de Neem</h3>
               </div>
 
               <div class="ingredient-card">
                 <div class="ingredient-img-wrapper">
-                  <img src="../img/extractolinaza.jpg" alt="Aceite de ricino">
+                  <img src="../img/extractolinaza.webp" alt="Aceite de ricino" decoding="async" loading="lazy" width="1080" height="1080" srcset="../img/extractolinaza-480.webp 480w, ../img/extractolinaza-960.webp 960w" sizes="(max-width: 600px) 100vw, 50vw">
                 </div>
                 <h3>Extracto de Linaza</h3>
               </div>
 
               <div class="ingredient-card">
                 <div class="ingredient-img-wrapper">
-                  <img src="../img/aceitecoco.jpeg" alt="Aceite esencial de limón">
+                  <img src="../img/aceitecoco.webp" alt="Aceite esencial de limón" decoding="async" loading="lazy" width="1080" height="1080" srcset="../img/aceitecoco-480.webp 480w, ../img/aceitecoco-960.webp 960w" sizes="(max-width: 600px) 100vw, 50vw">
                 </div>
                 <h3>Aceite de Coco</h3>
               </div>
 
               <div class="ingredient-card">
                 <div class="ingredient-img-wrapper">
-                  <img src="../img/aloevera.jpeg" alt="Extracto de manzanilla">
+                  <img src="../img/aloevera.webp" alt="Extracto de manzanilla" decoding="async" loading="lazy" width="1080" height="1080" srcset="../img/aloevera-480.webp 480w, ../img/aloevera-960.webp 960w" sizes="(max-width: 600px) 100vw, 50vw">
                 </div>
                 <h3>Aloe Vera</h3>
               </div>
@@ -286,7 +297,7 @@
 
             <div class="shop-item-card">
               <div class="shop-item-img-wrap">
-                <img src="../img/leave-inbeyourself.png" alt="Serum Capilar">
+                <img src="../img/leave-inbeyourself.webp" alt="Serum Capilar" decoding="async" loading="lazy" width="922" height="1152" srcset="../img/leave-inbeyourself-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
                 <button class="shop-item-add" onclick="alert('¡Leave-In agregado!')">+</button>
               </div>
               <h4>Leave-In</h4>
@@ -295,7 +306,7 @@
 
             <div class="shop-item-card">
               <div class="shop-item-img-wrap">
-                <img src="../img/gelderizosbeyourself.jpeg" alt="Hair Mask">
+                <img src="../img/gelderizosbeyourself.webp" alt="Hair Mask" decoding="async" loading="lazy" width="960" height="1200" srcset="../img/gelderizosbeyourself-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
                 <button class="shop-item-add" onclick="alert('¡Gel de Rizos agregada!')">+</button>
               </div>
               <h4>Gel de Rizos</h4>
@@ -304,7 +315,7 @@
 
             <div class="shop-item-card">
               <div class="shop-item-img-wrap">
-                <img src="../img/mascarillabeyourself.png" alt="Shampoo">
+                <img src="../img/mascarillabeyourself.webp" alt="Shampoo" decoding="async" loading="lazy" width="957" height="1200" srcset="../img/mascarillabeyourself-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
                 <button class="shop-item-add" onclick="alert('¡Mascarilla agregada!')">+</button>
               </div>
               <h4>Mascarilla</h4>
@@ -338,7 +349,7 @@
         </div>
       </div>
       <div class="use-image">
-        <img src="../img/banner5.png" alt="Paso a paso aplicación">
+        <img src="../img/banner5.webp" alt="Paso a paso aplicación" decoding="async" loading="lazy" width="1200" height="892" srcset="../img/banner5-480.webp 480w, ../img/banner5-960.webp 960w" sizes="(max-width: 600px) 100vw, 50vw">
       </div>
     </div>
   </section>
@@ -348,11 +359,11 @@
     <div class="footer-grid">
 
       <div class="footer-logo-wrap">
-        <img src="../img/LogoMarron.png" alt="Ginger Milk" class="footer-logo">
+        <img src="../img/LogoMarron.webp" alt="Ginger Milk" class="footer-logo" decoding="async" loading="eager" width="1200" height="1200" srcset="../img/LogoMarron-480.webp 480w, ../img/LogoMarron-960.webp 960w" sizes="300px">
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-col-title">Acceso rápido</h4>
+        <h2 class="footer-col-title">Acceso rápido</h2>
         <a href="../pags/index.html" class="footer-link">Inicio</a>
         <a href="../pags/productos.html" class="footer-link">Productos</a>
         <a href="../pags/crecimiento.html" class="footer-link">Metas capilares</a>
@@ -361,7 +372,7 @@
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-col-title">Apoyo</h4>
+        <h2 class="footer-col-title">Apoyo</h2>
         <a href="#" class="footer-link">Política de privacidad</a>
         <a href="#" class="footer-link">Términos y condiciones</a>
         <a href="#" class="footer-link">Política de devoluciones y reembolsos</a>
@@ -374,10 +385,10 @@
     </div>
   </footer>
 
-  <script src="../js/script.js"></script>
-  <script src="../js/productos.js"></script>
-  <script src="../js/kits.js"></script>
-  <script src="../js/subpags.js"></script>
+  <script defer src="../js/script.min.js"></script>
+  <script defer src="../js/productos.min.js"></script>
+  <script defer src="../js/kits.min.js"></script>
+  <script defer src="../js/subpags.min.js"></script>
 
 </body>
 

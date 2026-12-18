@@ -6,9 +6,19 @@ const menuDrawer = document.getElementById('menuDrawer');
 const drawerBackdrop = document.getElementById('drawerBackdrop');
 const drawerClose = document.getElementById('drawerClose');
 
+/* CORRECCIÓN: sincroniza el menú visible, el estado accesible y la navegación por teclado. */
 function toggleDrawer(open) {
-  if (hamburger) hamburger.classList.toggle('open', open);
-  if (menuDrawer) menuDrawer.classList.toggle('open', open);
+  const wasOpen = menuDrawer && menuDrawer.classList.contains('open');
+  if (hamburger) {
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+  }
+  if (menuDrawer) {
+    menuDrawer.classList.toggle('open', open);
+    menuDrawer.setAttribute('aria-hidden', String(!open));
+    menuDrawer.inert = !open;
+  }
+  if (!open && wasOpen && hamburger) hamburger.focus();
 }
 
 if (hamburger) {
@@ -21,12 +31,23 @@ document.querySelectorAll('.drawer-toggle').forEach(btn => {
   btn.addEventListener('click', () => {
     const targetId = btn.dataset.target;
     const submenu = document.getElementById(targetId);
+    if (!submenu) return;
     const isOpen = submenu.classList.contains('open');
-    document.querySelectorAll('.drawer-submenu').forEach(s => s.classList.remove('open'));
-    document.querySelectorAll('.drawer-toggle').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.drawer-submenu').forEach(s => {
+      s.classList.remove('open');
+      s.setAttribute('aria-hidden', 'true');
+      s.inert = true;
+    });
+    document.querySelectorAll('.drawer-toggle').forEach(b => {
+      b.classList.remove('open');
+      b.setAttribute('aria-expanded', 'false');
+    });
     if (!isOpen) {
       submenu.classList.add('open');
+      submenu.setAttribute('aria-hidden', 'false');
+      submenu.inert = false;
       btn.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
     }
   });
 });
@@ -39,19 +60,33 @@ const searchOverlay = document.getElementById('searchOverlay');
 const searchClose = document.getElementById('searchClose');
 const searchInput = document.getElementById('searchInput');
 const searchBackdrop = document.getElementById('searchBackdrop');
+let searchFocusTimeout;
 
-if (searchBtn) {
-  searchBtn.addEventListener('click', () => {
-    if (searchOverlay) searchOverlay.classList.add('open');
-    if (searchInput) setTimeout(() => searchInput.focus(), 300);
-  });
+function toggleSearch(open) {
+  if (!searchOverlay) return;
+  const wasOpen = searchOverlay.classList.contains('open');
+  searchOverlay.classList.toggle('open', open);
+  searchOverlay.setAttribute('aria-hidden', String(!open));
+  searchOverlay.inert = !open;
+  if (searchBtn) searchBtn.setAttribute('aria-expanded', String(open));
+  if (searchFocusTimeout) clearTimeout(searchFocusTimeout);
+  if (open && searchInput) {
+    searchFocusTimeout = setTimeout(() => {
+      if (searchOverlay.classList.contains('open')) searchInput.focus();
+    }, 300);
+  }
+  if (!open && wasOpen && searchBtn) searchBtn.focus();
 }
 
-if (searchClose) searchClose.addEventListener('click', () => searchOverlay.classList.remove('open'));
-if (searchBackdrop) searchBackdrop.addEventListener('click', () => searchOverlay.classList.remove('open'));
+if (searchBtn) {
+  searchBtn.addEventListener('click', () => toggleSearch(true));
+}
+
+if (searchClose) searchClose.addEventListener('click', () => toggleSearch(false));
+if (searchBackdrop) searchBackdrop.addEventListener('click', () => toggleSearch(false));
 if (searchOverlay) {
   searchOverlay.addEventListener('click', (e) => {
-    if (e.target === searchOverlay) searchOverlay.classList.remove('open');
+    if (e.target === searchOverlay) toggleSearch(false);
   });
 }
 
@@ -65,12 +100,26 @@ const cartBackdrop = document.getElementById('cartBackdrop');
 const cartClose = document.getElementById('cartClose');
 
 function abrirCarrito() {
-  if (cartDrawer) cartDrawer.classList.add('abierto');
+  if (cartDrawer) {
+    cartDrawer.classList.add('abierto');
+    cartDrawer.setAttribute('aria-hidden', 'false');
+    cartDrawer.inert = false;
+  }
+  if (cartBtn) cartBtn.setAttribute('aria-expanded', 'true');
   document.body.style.overflow = 'hidden';
 }
 
 function cerrarCarrito() {
-  if (cartDrawer) cartDrawer.classList.remove('abierto');
+  const wasOpen = cartDrawer && cartDrawer.classList.contains('abierto');
+  if (cartDrawer) {
+    cartDrawer.classList.remove('abierto');
+    cartDrawer.setAttribute('aria-hidden', 'true');
+    cartDrawer.inert = true;
+  }
+  if (cartBtn) {
+    cartBtn.setAttribute('aria-expanded', 'false');
+    if (wasOpen) cartBtn.focus();
+  }
   document.body.style.overflow = '';
 }
 
@@ -81,10 +130,26 @@ if (cartBackdrop) cartBackdrop.addEventListener('click', cerrarCarrito);
 // ── CERRAR CON TECLA ESC ──
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    if (searchOverlay) searchOverlay.classList.remove('open');
+    toggleSearch(false);
     toggleDrawer(false);
     cerrarCarrito();
   }
+});
+
+document.querySelectorAll('.enlace-fantasma').forEach(link => {
+  const card = link.closest('.producto-card');
+  const productName = card && card.querySelector('.producto-nombre');
+  if (productName) link.setAttribute('aria-label', `Ver detalles de ${productName.textContent.trim()}`);
+});
+
+document.querySelectorAll('.col-card').forEach(card => {
+  const heading = card.querySelector('.col-title');
+  const link = card.querySelector('.col-link');
+  if (heading && link) link.setAttribute('aria-label', `Comprar ahora: ${heading.textContent.trim()}`);
+});
+
+document.querySelectorAll('.hero-btn').forEach(link => {
+  link.setAttribute('aria-label', 'Comprar ahora: productos Ginger Milk');
 });
 
 // ── BOTÓN MI CUENTA ──
@@ -301,6 +366,15 @@ const prevBtn = document.getElementById('rutinaP');
 const nextBtn = document.getElementById('rutinaN');
 const dotsWrap = document.getElementById('rutinaDots');
 
+// CORRECCIÓN: dar nombres comprensibles a los controles del carrusel.
+if (prevBtn) prevBtn.setAttribute('aria-label', 'Ver productos anteriores');
+if (nextBtn) nextBtn.setAttribute('aria-label', 'Ver productos siguientes');
+cards.forEach(card => {
+  const name = card.querySelector('.rutina-nombre');
+  const button = card.querySelector('.rutina-btn');
+  if (name && button) button.setAttribute('aria-label', `Ver detalles de ${name.textContent.trim()}`);
+});
+
 let current = 0;
 const visible = () => window.innerWidth <= 500 ? 1 : window.innerWidth <= 900 ? 2 : 4;
 const total = () => Math.ceil(cards.length / visible());
@@ -310,7 +384,10 @@ function buildDots() {
   dotsWrap.innerHTML = '';
   for (let i = 0; i < total(); i++) {
     const d = document.createElement('button');
+    d.type = 'button';
     d.classList.add('rutina-dot');
+    d.setAttribute('aria-label', `Ir a la página ${i + 1} de productos`);
+    d.setAttribute('aria-pressed', i === current ? 'true' : 'false');
     if (i === current) d.classList.add('active');
     d.addEventListener('click', () => goTo(i));
     dotsWrap.appendChild(d);
@@ -325,6 +402,7 @@ function goTo(index) {
   if (dotsWrap) {
     dotsWrap.querySelectorAll('.rutina-dot').forEach((d, i) => {
       d.classList.toggle('active', i === current);
+      d.setAttribute('aria-pressed', i === current ? 'true' : 'false');
     });
   }
 }
@@ -373,7 +451,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const contactColumn = document.createElement('div');
     contactColumn.className = 'footer-col footer-contact';
     contactColumn.innerHTML = `
-      <h4 class="footer-col-title">Contáctanos</h4>
+      <h2 class="footer-col-title">Contáctanos</h2>
       <a class="footer-link footer-contact-link" href="mailto:gingermilk_rd@gmail.com">
         <svg class="footer-contact-icon gmail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 12 13l9-6.5"/><path d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg>
         <span>gingermilk_rd@gmail.com</span>
@@ -415,7 +493,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     const itemHTML = `
                         <div class="cart-item" style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px; border-bottom: 1px solid #f1f1f1; padding-bottom: 15px;">
                             <div class="cart-item-img-wrap" style="width: 60px; height: 60px; flex-shrink: 0; border-radius: 4px; overflow: hidden; background-color: #f9f9f9;">
-                                <img src="${producto.imagen}" alt="${producto.nombre}" style="width: 100%; height: 100%; object-fit: cover;">
+                                <!-- CORRECCIÓN: la imagen del carrito no compite con el contenido principal. -->
+                                <img src="${producto.imagen}" alt="${producto.nombre}" width="60" height="60" style="width: 100%; height: 100%; object-fit: cover;" decoding="async" loading="lazy">
                             </div>
                             <div style="flex: 1;">
                                 <p class="cart-item-nombre" style="margin: 0; font-size: 13px; font-weight: 500; line-height: 1.3; color: #4A3828;">${producto.nombre}</p>
@@ -423,7 +502,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                     RD$${producto.precio.toLocaleString()} x ${producto.cantidad}
                                 </p>
                             </div>
-                            <button class="btn-eliminar" data-index="${index}" style="background: none; border: none; color: #999; cursor: pointer; font-size: 16px; padding: 5px;">✕</button>
+                            <button class="btn-eliminar" data-index="${index}" aria-label="Eliminar ${producto.nombre} del carrito" style="background: none; border: none; color: #999; cursor: pointer; font-size: 16px; padding: 5px;">✕</button>
                         </div>
                     `;
                     cartItemsContainer.insertAdjacentHTML('beforeend', itemHTML);
@@ -471,7 +550,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const precioTexto = document.querySelector('.product-price').textContent.trim();
                 precio = parseFloat(precioTexto.replace(/[^0-9.]/g, ''));
                 const imagenElement = document.querySelector('.collage-img-principal img') || document.querySelector('.product-img-wrap img');
-                imagen = imagenElement ? imagenElement.getAttribute('src') : '../img/logo2.png';
+                imagen = imagenElement ? imagenElement.getAttribute('src') : '../img/logo2.webp';
                 const cantidadInput = document.getElementById('quantity');
                 cantidad = cantidadInput ? parseInt(cantidadInput.value) : 1;
                 agregado = true;

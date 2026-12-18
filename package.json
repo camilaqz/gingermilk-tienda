@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "compression": "^1.8.2",
     "cors": "^2.8.6",
     "express": "^5.2.1",
     "pg": "^8.23.1"
@@ -10,10 +11,15 @@
   "main": "index.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "build:assets": "node scripts/build-assets.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "devDependencies": {
+    "clean-css": "^5.3.3",
+    "terser": "^5.51.4"
+  }
 }

@@ -2,28 +2,33 @@
 <html lang="es">
 
 <head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Descubre Ginger Milk Natural Care: productos naturales para el cuidado y bienestar del cabello.">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="Ginger Milk">
   <meta property="og:description" content="Descubre Ginger Milk Natural Care: productos naturales para el cuidado y bienestar del cabello.">
-  <meta property="og:image" content="/img/LogoMarron.png">
+  <meta property="og:image" content="/img/LogoMarron.webp">
   <meta property="og:url" content="/pags/index.html">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Ginger Milk</title>
-  <link rel="icon" type="image/png" href="../img/logo2.png">
-  <link rel="stylesheet" href="../css/style.css" />
-  <link rel="stylesheet" href="../css/carrito.css" />
+  <link rel="icon" type="image/png" href="../img/logo2.webp">
+  <link rel="stylesheet" href="../css/style.min.css" />
+  <link rel="stylesheet" href="../css/carrito.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="../img/BANNER-GENERALES-01.avif" fetchpriority="high">
 </head>
 
 <body>
 
   <!-- ── NAVBAR ── -->
-  <nav class="navbar">
+  <!-- CORRECCI?N: agrupar la navegacion dentro del encabezado semantico. -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navegación principal">
     <div class="nav-left">
-      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuDrawer">
         <span></span>
         <span></span>
         <span></span>
@@ -31,12 +36,13 @@
     </div>
 
     <a class="nav-center" href="index.html" aria-label="Volver al inicio">
-      <img src="../img/LogoMarron.png" alt="Ginger Milk Natural Care" class="logo-img">
+      <!-- CORRECCIÓN: imágenes responsivas con dimensiones y carga diferida -->
+    <img src="../img/LogoMarron.webp" alt="Ginger Milk Natural Care" class="logo-img" decoding="async" loading="eager" width="1200" height="1200" srcset="../img/LogoMarron-480.webp 480w, ../img/LogoMarron-960.webp 960w" sizes="300px">
     </a>
 
     <div class="nav-right">
-      <button class="icon-btn" id="searchBtn" aria-label="Buscar">
-        <svg viewBox="0 0 24 24">
+      <button class="icon-btn" id="searchBtn" aria-label="Buscar" aria-expanded="false" aria-controls="searchOverlay">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="7" />
           <line x1="16.5" y1="16.5" x2="22" y2="22" />
         </svg>
@@ -44,15 +50,13 @@
 
       <button class="icon-btn" id="userbtn" aria-label="mi cuenta"
         onclick="window.location.href='../pags/iniciarsesion.html'">
-        <svg viewBox="0 0 24 24">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <circle cx="12" cy="8" r="4" />
           <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
         </svg>
       </button>
-
-      </button>
-      <button class="icon-btn" id="cartBtn" aria-label="Carrito">
-        <svg viewBox="0 0 24 24">
+      <button class="icon-btn" id="cartBtn" aria-label="Carrito" aria-expanded="false" aria-controls="cartDrawer">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
           <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
           <line x1="3" y1="6" x2="21" y2="6" />
           <path d="M16 10a4 4 0 01-8 0" />
@@ -61,17 +65,20 @@
       </button>
     </div>
   </nav>
+  </header>
 
   <!-- ── SEARCH OVERLAY ── -->
-  <div class="search-overlay" id="searchOverlay">
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true" inert>
     <div class="search-panel">
       <div class="search-header">
         <span class="search-label">BÚSQUEDA</span>
-        <button class="search-close" id="searchClose">✕</button>
+        <button class="search-close" id="searchClose" aria-label="Cerrar búsqueda">✕</button>
       </div>
       <div class="search-input-wrap">
+        <!-- CORRECCI?N: asociar el campo de b?squeda con una etiqueta expl?cita. -->
+        <label class="visually-hidden" for="searchInput">Buscar productos</label>
         <input class="search-input" id="searchInput" type="text" placeholder="¿Qué estás buscando?">
-        <svg viewBox="0 0 24 24" class="search-icon-input">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="search-icon-input">
           <circle cx="11" cy="11" r="7" />
           <line x1="16.5" y1="16.5" x2="22" y2="22" />
         </svg>
@@ -86,12 +93,12 @@
   </div>
 
   <!-- ── CARRITO DRAWER ── -->
-  <div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer" id="cartDrawer" aria-hidden="true" inert>
     <div class="cart-backdrop" id="cartBackdrop"></div>
     <div class="cart-panel">
       <div class="cart-header">
         <span class="cart-titulo">CARRITO (<span id="cartCount">0</span> ITEMS)</span>
-        <button class="cart-close" id="cartClose">✕</button>
+        <button class="cart-close" id="cartClose" aria-label="Cerrar carrito">✕</button>
       </div>
       <div class="cart-items" id="cartItems">
         <p class="cart-vacio">Tu carrito está vacío.</p>
@@ -108,23 +115,23 @@
 
 
   <!-- ── MENU DRAWER ── -->
-  <div class="menu-drawer" id="menuDrawer">
+  <div class="menu-drawer" id="menuDrawer" aria-hidden="true" inert>
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
     <nav class="drawer-panel" aria-label="Navegación principal">
       <div class="drawer-header">
-        <button class="drawer-close" id="drawerClose">✕</button>
+        <button class="drawer-close" id="drawerClose" aria-label="Cerrar menú">✕</button>
       </div>
 
       <a class="drawer-nav-item" href="index.html">Inicio</a>
 
       <div class="drawer-item-wrap">
-        <button class="drawer-nav-item drawer-toggle" data-target="submenu-productos">
+        <button class="drawer-nav-item drawer-toggle" data-target="submenu-productos" aria-expanded="false" aria-controls="submenu-productos">
           Productos
-          <svg class="drawer-chevron" viewBox="0 0 10 10">
+          <svg aria-hidden="true" focusable="false" class="drawer-chevron" viewBox="0 0 10 10">
             <polyline points="3,2 7,5 3,8" />
           </svg>
         </button>
-        <div class="drawer-submenu" id="submenu-productos">
+        <div class="drawer-submenu" id="submenu-productos" aria-hidden="true" inert>
           <a class="drawer-sub-item" href="../pags/productos.html">Todos los productos</a>
           <a class="drawer-sub-item" href="../pags/kits.html">Kits</a>
           <a class="drawer-sub-item" href="../pags/shampoo.html">Shampoo</a>
@@ -136,13 +143,13 @@
       </div>
 
       <div class="drawer-item-wrap">
-        <button class="drawer-nav-item drawer-toggle" data-target="submenu-metas">
+        <button class="drawer-nav-item drawer-toggle" data-target="submenu-metas" aria-expanded="false" aria-controls="submenu-metas">
           Metas Capilares
-          <svg class="drawer-chevron" viewBox="0 0 10 10">
+          <svg aria-hidden="true" focusable="false" class="drawer-chevron" viewBox="0 0 10 10">
             <polyline points="3,2 7,5 3,8" />
           </svg>
         </button>
-        <div class="drawer-submenu" id="submenu-metas">
+        <div class="drawer-submenu" id="submenu-metas" aria-hidden="true" inert>
           <a class="drawer-sub-item" href="../pags/crecimiento.html">Crecimiento</a>
           <a class="drawer-sub-item" href="../pags/fortalecimiento.html">Fortalecimiento del Pelo</a>
           <a class="drawer-sub-item" href="../pags/fuerafrizz.html">Fuera Frizz</a>
@@ -158,10 +165,12 @@
   </div>
 
   <!-- ── HERO ── -->
+  <main id="contenido-principal">
   <section class="hero">
-    <img class="hero-image" src="../img/BANNER-GENERALES-01.avif" alt="Campaña El poder del jengibre de Ginger Milk Natural Care">
+    <img class="hero-image" src="../img/BANNER-GENERALES-01.avif" alt="Campaña El poder del jengibre de Ginger Milk Natural Care" decoding="async" loading="eager" fetchpriority="high" width="2000" height="904">
     <div class="hero-overlay"></div>
     <div class="hero-content">
+      <h1 class="visually-hidden">El poder del jengibre para el cuidado del cabello</h1>
       <a href="../pags/productos.html" class="hero-btn">Comprar ahora</a>
     </div>
   </section>
@@ -170,32 +179,33 @@
   <section class="colecciones">
 
     <div class="col-card">
-      <img src="../img/pelorizo.jpg" alt="rizado" class="col-img">
+      <img src="../img/pelorizo.webp" alt="Cabello rizado" class="col-img" decoding="async" loading="lazy" width="800" height="1200" srcset="../img/pelorizo-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
       <div class="col-overlay"></div>
       <div class="col-content">
         <span class="col-tag">RIZADO</span>
         <h2 class="col-title">Productos para pelo rizado</h2>
-        <a href="../pags/rizos.html" class="col-link">Comprar ahora →</a>
+            <!-- CORRECCI?N: los enlaces de tarjetas identifican el nombre del destino. -->
+<a href="../pags/rizos.html" class="col-link" aria-label="Comprar ahora: Haz que tus risos brillen.">Comprar ahora →</a>
       </div>
     </div>
 
     <div class="col-card">
-      <img src="../img/pelolacio.jpg" alt="liso" class="col-img">
+      <img src="../img/pelolacio.webp" alt="Cabello liso" class="col-img" decoding="async" loading="lazy" width="800" height="1066" srcset="../img/pelolacio-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
       <div class="col-overlay"></div>
       <div class="col-content">
         <span class="col-tag">LISO</span>
         <h2 class="col-title">Productos para pelo liso</h2>
-        <a href="../pags/lacio.html" class="col-link">Comprar ahora →</a>
+        <a href="../pags/lacio.html" class="col-link" aria-label="Comprar ahora: Cuida y protege tu pelo liso.">Comprar ahora →</a>
       </div>
     </div>
 
     <div class="col-card">
-      <img src="../img/todotipopelo.jpg" alt="ambos" class="col-img">
+      <img src="../img/todotipopelo.webp" alt="Productos para todo tipo de cabello" class="col-img" decoding="async" loading="lazy" width="800" height="1200" srcset="../img/todotipopelo-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
       <div class="col-overlay"></div>
       <div class="col-content">
         <span class="col-tag">TODO TIPO DE PELO</span>
         <h2 class="col-title">Combinación de lo mejor</h2>
-        <a href="../pags/productos.html" class="col-link">Comprar ahora →</a>
+        <a href="../pags/productos.html" class="col-link" aria-label="Comprar ahora: Tu cabello es lo que más resalta de ti.">Comprar ahora →</a>
       </div>
     </div>
   </section>
@@ -208,53 +218,53 @@
 
       <div class="producto-card" data-precio="800">
         <div class="producto-img-wrap">
-          <img src="../img/shampoo-behonestpng.png" class="producto-img producto-img--principal">
-          <img src="../img/shampoo-behonest2.png" class="producto-img producto-img--hover">
+          <img src="../img/shampoo-behonestpng.webp" class="producto-img producto-img--principal" alt="Vista del producto: Shampoo Be Honest" decoding="async" loading="lazy" width="901" height="1200" srcset="../img/shampoo-behonestpng-480.webp 480w" sizes="(max-width: 600px) 45vw, 220px">
+          <img src="../img/shampoo-behonest2.webp" class="producto-img producto-img--hover" alt="" decoding="async" loading="lazy" width="487" height="705" srcset="../img/shampoo-behonest2-480.webp 480w" sizes="(max-width: 600px) 45vw, 220px">
         </div>
         <p class="producto-nombre">Shampoo con extracto de jengibre | Para cabello grasoso | BE HONEST | 16 OZ / 473 ML
         </p>
         <p class="producto-precio">RD$800</p>
 
-        <a href="../subpags/shampoobehonest.html" class="enlace-fantasma"></a>
+        <a href="../subpags/shampoobehonest.html" class="enlace-fantasma" aria-label="Ver detalles de Shampoo Be Honest"></a>
 
         <button class="btn-carrito">Agregar al carrito</button>
       </div>
 
       <div class="producto-card" data-precio="1000">
         <div class="producto-img-wrap">
-          <img src="../img/mascarilla-begenerous.png" class="producto-img producto-img--principal">
-          <img src="../img/mascarilla-begenerous2.png" class="producto-img producto-img--hover">
+          <img src="../img/mascarilla-begenerous.webp" class="producto-img producto-img--principal" alt="Vista del producto: Mascarilla Be Generous" decoding="async" loading="lazy" width="898" height="1200" srcset="../img/mascarilla-begenerous-480.webp 480w" sizes="(max-width: 600px) 45vw, 220px">
+          <img src="../img/mascarilla-begenerous2.webp" class="producto-img producto-img--hover" alt="" decoding="async" loading="lazy" width="484" height="708" srcset="../img/mascarilla-begenerous2-480.webp 480w" sizes="(max-width: 600px) 45vw, 220px">
         </div>
         <p class="producto-nombre">Mascarilla Capilar Nutritiva e Hidratante | BE GENEROUS | 17 OZ / 500 ML</p>
         <p class="producto-precio">RD$1,000</p>
 
-        <a href="../subpags/mascarillabegenerous.html" class="enlace-fantasma"></a>
+        <a href="../subpags/mascarillabegenerous.html" class="enlace-fantasma" aria-label="Ver detalles de Mascarilla Be Generous"></a>
 
         <button class="btn-carrito">Agregar al carrito</button>
       </div>
 
       <div class="producto-card" data-precio="900">
         <div class="producto-img-wrap">
-          <img src="../img/gotero-bepowerful.png" class="producto-img producto-img--principal">
-          <img src="../img/gotero-bepowerful2.png" class="producto-img producto-img--hover">
+          <img src="../img/gotero-bepowerful.webp" class="producto-img producto-img--principal" alt="Vista del producto: Gotero Be Powerful" decoding="async" loading="lazy" width="901" height="1200" srcset="../img/gotero-bepowerful-480.webp 480w" sizes="(max-width: 600px) 45vw, 220px">
+          <img src="../img/gotero-bepowerful2.webp" class="producto-img producto-img--hover" alt="" decoding="async" loading="lazy" width="487" height="691" srcset="../img/gotero-bepowerful2-480.webp 480w" sizes="(max-width: 600px) 45vw, 220px">
         </div>
         <p class="producto-nombre">Gotero Control Caída y Estimulante del Crecimiento | BE POWERFUL | 4 OZ / 120 ML</p>
         <p class="producto-precio">RD$900</p>
 
-        <a href="../subpags/goterobepowerful.html" class="enlace-fantasma"></a>
+        <a href="../subpags/goterobepowerful.html" class="enlace-fantasma" aria-label="Ver detalles de Gotero Be Powerful"></a>
 
         <button class="btn-carrito">Agregar al carrito</button>
       </div>
 
       <div class="producto-card" data-precio="600">
         <div class="producto-img-wrap">
-          <img src="../img/ampolla-bebold.png" class="producto-img producto-img--principal">
-          <img src="../img/ampolla-bebold2.png" class="producto-img producto-img--hover">
+          <img src="../img/ampolla-bebold.webp" class="producto-img producto-img--principal" alt="Vista del producto: Ampolla Be Bold" decoding="async" loading="lazy" width="1003" height="1200" srcset="../img/ampolla-bebold-480.webp 480w, ../img/ampolla-bebold-960.webp 960w" sizes="(max-width: 600px) 45vw, 220px">
+          <img src="../img/ampolla-bebold2.webp" class="producto-img producto-img--hover" alt="" decoding="async" loading="lazy" width="486" height="688" srcset="../img/ampolla-bebold2-480.webp 480w" sizes="(max-width: 600px) 45vw, 220px">
         </div>
         <p class="producto-nombre">Ampolla Reparadora con Ácido Hialurónico | BE BOLD | 0.5 OZ / 15 ML</p>
         <p class="producto-precio">RD$600</p>
 
-        <a href="../subpags/ampollabebold.html" class="enlace-fantasma"></a>
+        <a href="../subpags/ampollabebold.html" class="enlace-fantasma" aria-label="Ver detalles de Ampolla Be Bold"></a>
 
         <button class="btn-carrito">Agregar al carrito</button>
       </div>
@@ -289,7 +299,7 @@
       <!-- Antes -->
       <div class="timeline-slide active">
         <div class="timeline-img-wrap">
-          <img src="../img/productoantes.png" alt="Antes" class="timeline-img">
+          <img src="../img/productoantes.webp" alt="Antes" class="timeline-img" decoding="async" loading="lazy" width="497" height="797" srcset="../img/productoantes-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
         </div>
         <div class="timeline-content">
           <p class="timeline-tag">Antes</p>
@@ -302,7 +312,7 @@
       <!-- Después -->
       <div class="timeline-slide">
         <div class="timeline-img-wrap">
-          <img src="../img/despues.png" alt="Después" class="timeline-img">
+          <img src="../img/despues.webp" alt="Después" class="timeline-img" decoding="async" loading="lazy" width="490" height="781" srcset="../img/despues-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
         </div>
         <div class="timeline-content">
           <p class="timeline-tag">Después</p>
@@ -315,7 +325,7 @@
       <!-- Resultado -->
       <div class="timeline-slide">
         <div class="timeline-img-wrap">
-          <img src="../img/resultados.png" alt="Comparativa" class="timeline-img">
+          <img src="../img/resultados.webp" alt="Comparativa" class="timeline-img" decoding="async" loading="lazy" width="962" height="785" srcset="../img/resultados-480.webp 480w, ../img/resultados-960.webp 960w" sizes="(max-width: 600px) 100vw, 50vw">
         </div>
         <div class="timeline-content">
           <p class="timeline-tag">Resultado</p>
@@ -323,7 +333,7 @@
           <p class="timeline-desc">Crecimiento abundante y progresivo, reducción notable de la caída y un cabello más
             denso, fuerte y revitalizado desde la raíz hasta las puntas.</p>
           <div class="timeline-card">
-            <img src="../img/compraprod.jpeg" alt="Producto" class="timeline-card-img">
+            <img src="../img/compraprod.webp" alt="Envase del Gotero Be Powerful" class="timeline-card-img" decoding="async" loading="lazy" width="960" height="1200" srcset="../img/compraprod-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
             <div class="timeline-card-info">
               <p class="timeline-card-name">Gotero Be Powerful</p>
               <p class="timeline-card-price">RD$900</p>
@@ -336,6 +346,7 @@
     </div>
   </section>
 
+  <!-- CORRECCI?N: el carrusel ofrece alternativas textuales y controles accesibles. -->
   <!-- ── CARRUSEL RUTINA ── -->
   <section class="rutina">
     <h2 class="rutina-title">Nueva colección - BE BRIGHT</h2>
@@ -349,10 +360,10 @@
 
           <div class="rutina-card">
             <div class="rutina-img-wrap">
-              <img src="../img/modelo1.png" alt="Producto 1" class="rutina-img">
+              <img src="../img/modelo1.webp" alt="Modelo mostrando la colección Be Bright" class="rutina-img" decoding="async" loading="lazy" width="919" height="1159" srcset="../img/modelo1-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
             </div>
             <div class="rutina-info">
-              <img src="../img/bebright.png" alt="" class="rutina-thumb">
+              <img src="../img/bebright.webp" alt="" class="rutina-thumb" decoding="async" loading="lazy" width="921" height="993" srcset="../img/bebright-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
               <div class="rutina-text">
                 <p class="rutina-nombre">Be Bright</p>
                 <p class="rutina-precio">Protección, brillo, color y sin frizz.</p>
@@ -363,10 +374,10 @@
 
           <div class="rutina-card">
             <div class="rutina-img-wrap">
-              <img src="../img/prepoobright.png" alt="Producto 2" class="rutina-img">
+              <img src="../img/prepoobright.webp" alt="Envase de Pre-Poo Be Bright" class="rutina-img" decoding="async" loading="lazy" width="905" height="1200" srcset="../img/prepoobright-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
             </div>
             <div class="rutina-info">
-              <img src="../img/4.jpeg" alt="" class="rutina-thumb">
+              <img src="../img/4.webp" alt="" class="rutina-thumb" decoding="async" loading="lazy" width="972" height="1200" srcset="../img/4-480.webp 480w, ../img/4-960.webp 960w" sizes="(max-width: 600px) 100vw, 50vw">
               <div class="rutina-text">
                 <p class="rutina-nombre">Pre-Poo</p>
                 <p class="rutina-precio">Repara, Fortalece y Sella las puntas.</p>
@@ -377,10 +388,10 @@
 
           <div class="rutina-card">
             <div class="rutina-img-wrap">
-              <img src="../img/modelo2.png" alt="Producto 3" class="rutina-img">
+              <img src="../img/modelo2.webp" alt="Modelo mostrando la colección Be Bright" class="rutina-img" decoding="async" loading="lazy" width="870" height="1155" srcset="../img/modelo2-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
             </div>
             <div class="rutina-info">
-              <img src="../img/bebright.png" alt="" class="rutina-thumb">
+              <img src="../img/bebright.webp" alt="" class="rutina-thumb" decoding="async" loading="lazy" width="921" height="993" srcset="../img/bebright-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
               <div class="rutina-text">
                 <p class="rutina-nombre">Be Bright</p>
                 <p class="rutina-precio">Protección, brillo, color y sin frizz.</p>
@@ -391,10 +402,10 @@
 
           <div class="rutina-card">
             <div class="rutina-img-wrap">
-              <img src="../img/glossclearbright.png" alt="Producto 4" class="rutina-img">
+              <img src="../img/glossclearbright.webp" alt="Envase de Gloss Clear Be Bright" class="rutina-img" decoding="async" loading="lazy" width="898" height="1200" srcset="../img/glossclearbright-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
             </div>
             <div class="rutina-info">
-              <img src="../img/1.jpeg" alt="" class="rutina-thumb">
+              <img src="../img/1.webp" alt="" class="rutina-thumb" decoding="async" loading="lazy" width="977" height="1200" srcset="../img/1-480.webp 480w, ../img/1-960.webp 960w" sizes="(max-width: 600px) 100vw, 50vw">
               <div class="rutina-text">
                 <p class="rutina-nombre">Gloss Clear</p>
                 <p class="rutina-precio">Intensificador de brillo y color.</p>
@@ -405,10 +416,10 @@
 
           <div class="rutina-card">
             <div class="rutina-img-wrap">
-              <img src="../img/modelo3.png" alt="Producto 5" class="rutina-img">
+              <img src="../img/modelo3.webp" alt="Modelo mostrando la colección Be Bright" class="rutina-img" decoding="async" loading="lazy" width="918" height="1180" srcset="../img/modelo3-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
             </div>
             <div class="rutina-info">
-              <img src="../img/bebright.png" alt="" class="rutina-thumb">
+              <img src="../img/bebright.webp" alt="" class="rutina-thumb" decoding="async" loading="lazy" width="921" height="993" srcset="../img/bebright-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
               <div class="rutina-text">
                 <p class="rutina-nombre">Be Bright</p>
                 <p class="rutina-precio">Protección, brillo, color y sin frizz.</p>
@@ -419,10 +430,10 @@
 
           <div class="rutina-card">
             <div class="rutina-img-wrap">
-              <img src="../img/agualamelarbright.png" alt="Producto 6" class="rutina-img">
+              <img src="../img/agualamelarbright.webp" alt="Envase de Agua Lamelar Be Bright" class="rutina-img" decoding="async" loading="lazy" width="904" height="1183" srcset="../img/agualamelarbright-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
             </div>
             <div class="rutina-info">
-              <img src="../img/2.jpeg" alt="" class="rutina-thumb">
+              <img src="../img/2.webp" alt="" class="rutina-thumb" decoding="async" loading="lazy" width="979" height="1200" srcset="../img/2-480.webp 480w, ../img/2-960.webp 960w" sizes="(max-width: 600px) 100vw, 50vw">
               <div class="rutina-text">
                 <p class="rutina-nombre">Agua Lamelar</p>
                 <p class="rutina-precio">Tratamiento Capilar Post Shampoo.</p>
@@ -433,10 +444,10 @@
 
           <div class="rutina-card">
             <div class="rutina-img-wrap">
-              <img src="../img/modelo4.png" alt="Producto 7" class="rutina-img">
+              <img src="../img/modelo4.webp" alt="Modelo mostrando la colección Be Bright" class="rutina-img" decoding="async" loading="lazy" width="917" height="1181" srcset="../img/modelo4-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
             </div>
             <div class="rutina-info">
-              <img src="../img/bebright.png" alt="" class="rutina-thumb">
+              <img src="../img/bebright.webp" alt="" class="rutina-thumb" decoding="async" loading="lazy" width="921" height="993" srcset="../img/bebright-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
               <div class="rutina-text">
                 <p class="rutina-nombre">Be Bright</p>
                 <p class="rutina-precio">Protección, brillo, color y sin frizz.</p>
@@ -447,10 +458,10 @@
 
           <div class="rutina-card">
             <div class="rutina-img-wrap">
-              <img src="../img/controlfrizzbright.png" alt="Producto 8" class="rutina-img">
+              <img src="../img/controlfrizzbright.webp" alt="Envase de Control Frizz Be Bright" class="rutina-img" decoding="async" loading="lazy" width="897" height="1200" srcset="../img/controlfrizzbright-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
             </div>
             <div class="rutina-info">
-              <img src="../img/3.jpeg" alt="" class="rutina-thumb">
+              <img src="../img/3.webp" alt="" class="rutina-thumb" decoding="async" loading="lazy" width="975" height="1200" srcset="../img/3-480.webp 480w, ../img/3-960.webp 960w" sizes="(max-width: 600px) 100vw, 50vw">
               <div class="rutina-text">
                 <p class="rutina-nombre">Aceite Capilar Control Frizz</p>
                 <p class="rutina-precio">Revitaliza, repara y da brillo.</p>
@@ -475,22 +486,22 @@
     <div class="botanicals-grid">
 
       <div class="botanical-card">
-        <img src="../img/ingrediente1.png" alt="Aceite de Romero" class="botanical-img">
+        <img src="../img/ingrediente1.webp" alt="Aceite de Romero" class="botanical-img" decoding="async" loading="lazy" width="928" height="1137" srcset="../img/ingrediente1-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
         <div class="botanical-overlay"></div>
       </div>
 
       <div class="botanical-card">
-        <img src="../img/ingrediente4.png" alt="Ortiga" class="botanical-img">
+        <img src="../img/ingrediente4.webp" alt="Ortiga" class="botanical-img" decoding="async" loading="lazy" width="928" height="1139" srcset="../img/ingrediente4-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
         <div class="botanical-overlay"></div>
       </div>
 
       <div class="botanical-card">
-        <img src="../img/ingrediente3.png" alt="Aceite de Árbol de Té" class="botanical-img">
+        <img src="../img/ingrediente3.webp" alt="Aceite de Árbol de Té" class="botanical-img" decoding="async" loading="lazy" width="928" height="1144" srcset="../img/ingrediente3-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
         <div class="botanical-overlay"></div>
       </div>
 
       <div class="botanical-card">
-        <img src="../img/ingrediente2.png" alt="Aceite de Ricino" class="botanical-img">
+        <img src="../img/ingrediente2.webp" alt="Aceite de Ricino" class="botanical-img" decoding="async" loading="lazy" width="928" height="1130" srcset="../img/ingrediente2-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
         <div class="botanical-overlay"></div>
       </div>
 
@@ -502,7 +513,7 @@
 
     <div class="valor-item">
       <div class="valor-icon">
-        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M30 50 C20 40, 8 30, 12 18 C16 8, 28 10, 30 20 C32 10, 44 8, 48 18 C52 30, 40 40, 30 50Z"
             stroke="#4A3828" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
           <path d="M22 28 C22 22, 18 18, 14 20" stroke="#4A3828" stroke-width="1.5" stroke-linecap="round" />
@@ -515,7 +526,7 @@
 
     <div class="valor-item">
       <div class="valor-icon">
-        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M30 10 C30 10, 42 26, 42 36 C42 43, 36.6 49, 30 49 C23.4 49, 18 43, 18 36 C18 26, 30 10, 30 10Z"
             stroke="#4A3828" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
           <path d="M38 18 L41 15" stroke="#4A3828" stroke-width="1.5" stroke-linecap="round" />
@@ -543,10 +554,10 @@
     <div class="instagram-grid">
 
       <a href="https://www.instagram.com/p/DWZN25Aji4B/?utm_source=ig_web_copy_link&xtok=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
-        target="_blank" class="ig-item">
-        <img src="../img/producto1.png" alt="" class="ig-img">
+        target="_blank" class="ig-item" aria-label="Ver publicación de Ginger Milk en Instagram">
+        <img src="../img/producto1.webp" alt="" class="ig-img" decoding="async" loading="lazy" width="896" height="1200" srcset="../img/producto1-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
         <div class="ig-overlay">
-          <svg viewBox="0 0 24 24" class="ig-icon">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ig-icon">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <circle cx="12" cy="12" r="4" />
             <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none" />
@@ -555,10 +566,10 @@
       </a>
 
       <a href="https://www.instagram.com/p/DWZN25Aji4B/?utm_source=ig_web_copy_link&xtok=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
-        target="_blank" class="ig-item">
-        <img src="../img/persona1.png" alt="" class="ig-img">
+        target="_blank" class="ig-item" aria-label="Ver publicación de Ginger Milk en Instagram">
+        <img src="../img/persona1.webp" alt="" class="ig-img" decoding="async" loading="lazy" width="902" height="1200" srcset="../img/persona1-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
         <div class="ig-overlay">
-          <svg viewBox="0 0 24 24" class="ig-icon">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ig-icon">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <circle cx="12" cy="12" r="4" />
             <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none" />
@@ -567,10 +578,10 @@
       </a>
 
       <a href="https://www.instagram.com/p/DWZN25Aji4B/?utm_source=ig_web_copy_link&xtok=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
-        target="_blank" class="ig-item">
-        <img src="../img/producto2.png" alt="" class="ig-img">
+        target="_blank" class="ig-item" aria-label="Ver publicación de Ginger Milk en Instagram">
+        <img src="../img/producto2.webp" alt="" class="ig-img" decoding="async" loading="lazy" width="903" height="1200" srcset="../img/producto2-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
         <div class="ig-overlay">
-          <svg viewBox="0 0 24 24" class="ig-icon">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ig-icon">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <circle cx="12" cy="12" r="4" />
             <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none" />
@@ -579,10 +590,10 @@
       </a>
 
       <a href="https://www.instagram.com/p/DWZN25Aji4B/?utm_source=ig_web_copy_link&xtok=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
-        target="_blank" class="ig-item">
-        <img src="../img/persona2.png" alt="" class="ig-img">
+        target="_blank" class="ig-item" aria-label="Ver publicación de Ginger Milk en Instagram">
+        <img src="../img/persona2.webp" alt="" class="ig-img" decoding="async" loading="lazy" width="1171" height="1150" srcset="../img/persona2-480.webp 480w, ../img/persona2-960.webp 960w" sizes="(max-width: 600px) 100vw, 50vw">
         <div class="ig-overlay">
-          <svg viewBox="0 0 24 24" class="ig-icon">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ig-icon">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <circle cx="12" cy="12" r="4" />
             <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none" />
@@ -591,10 +602,10 @@
       </a>
 
       <a href="https://www.instagram.com/p/DWZN25Aji4B/?utm_source=ig_web_copy_link&xtok=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
-        target="_blank" class="ig-item">
-        <img src="../img/producto3.png" alt="" class="ig-img">
+        target="_blank" class="ig-item" aria-label="Ver publicación de Ginger Milk en Instagram">
+        <img src="../img/producto3.webp" alt="" class="ig-img" decoding="async" loading="lazy" width="959" height="1200" srcset="../img/producto3-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
         <div class="ig-overlay">
-          <svg viewBox="0 0 24 24" class="ig-icon">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ig-icon">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <circle cx="12" cy="12" r="4" />
             <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none" />
@@ -603,10 +614,10 @@
       </a>
 
       <a href="https://www.instagram.com/p/DWZN25Aji4B/?utm_source=ig_web_copy_link&xtok=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
-        target="_blank" class="ig-item">
-        <img src="../img/persona3.png" alt="" class="ig-img">
+        target="_blank" class="ig-item" aria-label="Ver publicación de Ginger Milk en Instagram">
+        <img src="../img/persona3.webp" alt="" class="ig-img" decoding="async" loading="lazy" width="891" height="1200" srcset="../img/persona3-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
         <div class="ig-overlay">
-          <svg viewBox="0 0 24 24" class="ig-icon">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ig-icon">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <circle cx="12" cy="12" r="4" />
             <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none" />
@@ -615,10 +626,10 @@
       </a>
 
       <a href="https://www.instagram.com/p/DWZN25Aji4B/?utm_source=ig_web_copy_link&xtok=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
-        target="_blank" class="ig-item">
-        <img src="../img/producto4.png" alt="" class="ig-img">
+        target="_blank" class="ig-item" aria-label="Ver publicación de Ginger Milk en Instagram">
+        <img src="../img/producto4.webp" alt="" class="ig-img" decoding="async" loading="lazy" width="993" height="1200" srcset="../img/producto4-480.webp 480w, ../img/producto4-960.webp 960w" sizes="(max-width: 600px) 100vw, 50vw">
         <div class="ig-overlay">
-          <svg viewBox="0 0 24 24" class="ig-icon">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ig-icon">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <circle cx="12" cy="12" r="4" />
             <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none" />
@@ -627,10 +638,10 @@
       </a>
 
       <a href="https://www.instagram.com/p/DWZN25Aji4B/?utm_source=ig_web_copy_link&xtok=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
-        target="_blank" class="ig-item">
-        <img src="../img/persona4.png" alt="" class="ig-img">
+        target="_blank" class="ig-item" aria-label="Ver publicación de Ginger Milk en Instagram">
+        <img src="../img/persona4.webp" alt="" class="ig-img" decoding="async" loading="lazy" width="900" height="1200" srcset="../img/persona4-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
         <div class="ig-overlay">
-          <svg viewBox="0 0 24 24" class="ig-icon">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ig-icon">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <circle cx="12" cy="12" r="4" />
             <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none" />
@@ -639,10 +650,10 @@
       </a>
 
       <a href="https://www.instagram.com/p/DWZN25Aji4B/?utm_source=ig_web_copy_link&xtok=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
-        target="_blank" class="ig-item">
-        <img src="../img/producto5.png" alt="" class="ig-img">
+        target="_blank" class="ig-item" aria-label="Ver publicación de Ginger Milk en Instagram">
+        <img src="../img/producto5.webp" alt="" class="ig-img" decoding="async" loading="lazy" width="905" height="1200" srcset="../img/producto5-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
         <div class="ig-overlay">
-          <svg viewBox="0 0 24 24" class="ig-icon">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ig-icon">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <circle cx="12" cy="12" r="4" />
             <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none" />
@@ -651,10 +662,10 @@
       </a>
 
       <a href="https://www.instagram.com/p/DWZN25Aji4B/?utm_source=ig_web_copy_link&xtok=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
-        target="_blank" class="ig-item">
-        <img src="../img/persona5.png" alt="" class="ig-img">
+        target="_blank" class="ig-item" aria-label="Ver publicación de Ginger Milk en Instagram">
+        <img src="../img/persona5.webp" alt="" class="ig-img" decoding="async" loading="lazy" width="893" height="1200" srcset="../img/persona5-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
         <div class="ig-overlay">
-          <svg viewBox="0 0 24 24" class="ig-icon">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ig-icon">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <circle cx="12" cy="12" r="4" />
             <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none" />
@@ -663,10 +674,10 @@
       </a>
 
       <a href="https://www.instagram.com/p/DWZN25Aji4B/?utm_source=ig_web_copy_link&xtok=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
-        target="_blank" class="ig-item">
-        <img src="../img/producto6.png" alt="" class="ig-img">
+        target="_blank" class="ig-item" aria-label="Ver publicación de Ginger Milk en Instagram">
+        <img src="../img/producto6.webp" alt="" class="ig-img" decoding="async" loading="lazy" width="896" height="1200" srcset="../img/producto6-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
         <div class="ig-overlay">
-          <svg viewBox="0 0 24 24" class="ig-icon">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ig-icon">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <circle cx="12" cy="12" r="4" />
             <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none" />
@@ -675,10 +686,10 @@
       </a>
 
       <a href="https://www.instagram.com/p/DWZN25Aji4B/?utm_source=ig_web_copy_link&xtok=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
-        target="_blank" rel="noopener noreferrer" class="ig-item">
-        <img src="../img/persona6.png" alt="" class="ig-img">
+        target="_blank" rel="noopener noreferrer" class="ig-item" aria-label="Ver publicación de Ginger Milk en Instagram">
+        <img src="../img/persona6.webp" alt="" class="ig-img" decoding="async" loading="lazy" width="924" height="1183" srcset="../img/persona6-480.webp 480w" sizes="(max-width: 600px) 100vw, 50vw">
         <div class="ig-overlay">
-          <svg viewBox="0 0 24 24" class="ig-icon">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="ig-icon">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <circle cx="12" cy="12" r="4" />
             <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none" />
@@ -696,18 +707,20 @@
     <a href="iniciarsesion.html" class="club-btn">Únete al Ginger Milk</a>
   </section>
   <!-- ── FOOTER ── -->
+  </main>
+
   <footer class="footer">
 
     <div class="footer-grid">
 
       <!-- Logo -->
       <div class="footer-logo-wrap">
-        <img src="../img/LogoMarron.png" alt="Ginger Milk Natural Care" class="footer-logo">
+        <img src="../img/LogoMarron.webp" alt="Ginger Milk Natural Care" class="footer-logo" decoding="async" loading="eager" width="1200" height="1200" srcset="../img/LogoMarron-480.webp 480w, ../img/LogoMarron-960.webp 960w" sizes="300px">
       </div>
 
       <!-- Acceso rápido -->
       <div class="footer-col">
-        <h4 class="footer-col-title">Acceso rápido</h4>
+        <h2 class="footer-col-title">Acceso rápido</h2>
         <a href="../pags/index.html" class="footer-link">Inicio</a>
         <a href="../pags/productos.html" class="footer-link">Productos</a>
         <a href="../pags/crecimiento.html" class="footer-link">Metas capilares</a>
@@ -717,7 +730,7 @@
 
       <!-- Apoyo -->
       <div class="footer-col">
-        <h4 class="footer-col-title">Apoyo</h4>
+        <h2 class="footer-col-title">Apoyo</h2>
         <a href="#" class="footer-link">Política de privacidad</a>
         <a href="#" class="footer-link">Términos y condiciones</a>
         <a href="#" class="footer-link">Política de devoluciones y reembolsos</a>
@@ -731,8 +744,8 @@
 
   </footer>
 
-  <script src="../js/script.js"></script>
-  <script src="../js/carrito-logica.js"></script>
+  <script defer src="../js/script.min.js"></script>
+  <script defer src="../js/carrito-logica.min.js"></script>
 
 </body>
 

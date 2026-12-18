@@ -121,7 +121,8 @@ body {
     transform: translateY(-50%);
     width: 18px;
     height: 18px;
-    color: #999;
+    /* CORRECCIÓN: el texto de ayuda supera el contraste mínimo sobre blanco. */
+    color: #6D5946;
     pointer-events: none;
 }
 
